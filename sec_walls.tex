@@ -1,0 +1,105 @@
+\section{Two sign changes at inverse-square decay}\label{sec:walls}
+
+\phantomsection\label{def:info}Here $\alpha=2$ and $\beta>0$. We measure entropy $\mathsf H$, mutual information $\mathsf I$ and relative entropy $D(P\Vert Q)=\int\log(dP/dQ)\,dP$ in nats, using natural logarithms. For finite hidden variables, information is the drop in entropy on conditioning, equivalently the average divergence of the conditional observation laws from their mixture. This follows by Bayes' rule. We use the chain rule obtained by splitting the logarithm of a joint density into its marginal and conditional parts. In particular discarding data decreases divergence by nonnegativity of conditional divergence, which follows from Jensen's inequality.
+
+\subsection{Information from sparse signs}
+\phantomsection\label{def:cuts}Let $N=2^d$ and choose $K,H$ independently and uniformly in $[1,N]$ and $[2N+1,3N]$, independently of the model. Set $W=(K,H)$ and let $s_i=-1$ on $K<i\le H$, $s_i=1$ elsewhere. Independently mark sites by iid Bernoulli variables $P_i$ of parameter $0<\rho<1$, called pins. See Figure~\ref{fig:cuts}. The side data $B_F$ on a finite interval $F$ are the pin indicators and the values $s_iX_i$ at pins.
+\pic{cuts}{The two windows of possible cuts and one realization of the mask. Only the marked sites supply masked spins. The original bond observations are unchanged.}
+
+\begin{lemma}\label{lem:locate}
+If $f>0$, then for every fixed $\rho>0$ in this experiment,
+\[
+ \liminf_{d\to\infty}\frac{\sup_F\mathsf I(W;B_F,Y_F)}{2\log N}\ge1 .
+\]
+\end{lemma}
+\begin{proof}
+For fixed $N$ the posterior probabilities of the finitely many cut pairs given increasing intervals converge almost surely by martingale convergence. Entropy is bounded and continuous on their simplex, so the supremum equals the information from all data.
+
+\leavevmode\phantomsection\label{def:pinmean}Take $X'$ conditionally independent of $X$ with law $\mu_Y$ given $Y$, using independent randomness. The joint process with the pins is stationary. By the mean ergodic theorem the average of $P_iX_iX'_i/\rho$ on a long interval converges in $L^2$ to a shift-invariant variable $V$. Shifting an interval leaves the norm of the error unchanged. On an interval of length $n$ the expected square is $F_\infty(n)+(1/\rho-1)/n$ by conditional independence of the copies and Lemma~\ref{lem:gauge}. Hence $\E V^2=f$. The base $(X,Y,P)$ is a factor of iid site vectors containing the truths, pins and independent rightward channel noises. It is ergodic. Since conditional expectation onto this factor commutes with shifts, $\E(V^2\mid X,Y,P)=f$ almost surely.
+
+\phantomsection\label{def:stat}For intervals $A,C$ with both lengths increasing, the product of the two averages converges in $L^1$ to $V^2$ by Cauchy--Schwarz, uniformly over their positions. Projecting onto the base, and writing $C_{ij}=\E(X_iX_j\mid Y)$, gives
+\begin{equation}\label{eq:stat}
+ \frac{1}{\rho^2|A|\,|C|}\sum_{i\in A,j\in C}P_iP_jX_iX_j C_{ij}
+ \to f\quad\text{in }L^1 .
+\end{equation}
+
+\phantomsection\label{def:bits}Read the $d$ bits of each window offset from high to low. Given the earlier bits the current cut ranges uniformly over $[u,u+n-1]$ with $n$ a power of two. Fix $0<\epsilon<1/4$ and, for large $n$, set $b=\lfloor\epsilon n\rfloor$. Take $A$ of length $b$ ending at $u$ and $C$ of length $b$ starting at $u+n/2+1$. Figure~\ref{fig:bits} gives one example. Neither interval reaches the other cut. In the first half of choices the masks on $A,C$ are opposite. In the second half they are equal except possibly for the first $b$ choices. For the right cut the left mask is negative and the right mask becomes positive after the cut, giving exactly the same product rule.
+\pic{bits}{One binary decision with $n=16$ and $b=3$. For a cut in the first half, $A$ and $C$ lie on opposite sides. The three central choices in the second half can spoil the test.}
+
+Use the sign of \eqref{eq:stat} with masked pins in place of the truths, predicting the first half for a negative sign. Outside the exceptional choices the statistic is the unmasked one times the common mask product. Since $W$ is independent of the base and $f>0$, the conditional bit error is at most $\epsilon+o(1)$ uniformly in the prefix as $n$ increases. Given the data and prefix the bit is determined by the error indicator. \phantomsection\label{def:binaryentropy}Its conditional entropy is therefore at most the entropy of that indicator, bounded for large $n$ by $\mathfrak h(\epsilon+o(1))$, where $\mathfrak h(t)=-t\log t-(1-t)\log(1-t)$ with $0\log0=0$. Each of the boundedly many bits below any fixed size costs at most $\log2$. The chain rule gives limiting upper average conditional entropy per bit at most $\mathfrak h(\epsilon)$. Send $\epsilon$ to zero and use $\mathsf H(W)=2\log N$.
+\end{proof}
+
+\subsection{Replacing weak channels}
+\phantomsection\label{def:flags}Fix $0<a<1$. Write $A_e$ for the reliability from Lemma~\ref{lem:edge} and put
+\[
+ b_r=\E\frac{A_e^2}{1-A_e^2}
+ =\begin{cases}
+ (e^{4h_r^2}-1)/4 &\text{Gaussian},\\
+ \sinh^2 h_r &\text{binary}.
+ \end{cases}
+\]
+Indeed in the Gaussian case the integrand is $\sinh^2(h_rY_e)$ and $\E\cosh(2h_rY_e)=e^{2h_r^2}\cosh(2h_r^2)$. Both expressions equal $h_r^2+O(h_r^4)$. For every large enough $S$ and $r>S$ replace the channel by an independent visible flag of probability $p_r=b_r/a^2$ and, when flagged, a sign of reliability $a$. We can fix $C$ depending only on $\beta,a$ such that
+\begin{equation}\label{eq:flag}
+ 0\le p_r\le1,\qquad p_r\le C/r^2,\qquad r^2p_r\to4\beta^2/a^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:flag}
+In every finite interval these replacements can only increase the information about $W$ in the observations and side data.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{def:curve}For a parity of mean $x$, its channel information is
+$g(x)=\E[\mathfrak h((1+A_ex)/2)-\mathfrak h((1+A_e)/2)]$.
+On compact subintervals of $(-1,1)$ differentiation under the expectation is justified by bounded derivatives. Hence
+\[
+ -g''(x)=\E\frac{A_e^2}{1-A_e^2x^2}\le b_r.
+\]
+For the replacement the negative second derivative is $p_ra^2/(1-a^2x^2)\ge b_r$. The new function minus the old one is concave, including at the endpoints by continuity. Condition on all other outputs and side data. The channel is still independent of the cuts given its input $T$. By the chain rule its information about $W$ is $g(\E T)-\E g(\E[T\mid W])$ under this conditional law. Jensen's inequality for the difference proves the claim for one edge. Iteration is valid since each fresh channel has independent randomness.
+\end{proof}
+
+\subsection{Separating the endpoints}
+\phantomsection\label{def:clean}Fix integers $L\ge1$, $S>2L$ as above and $R>2S+4L$. Work in a finite $F$ after replacement. At each end of a flagged edge $e$ of length greater than $R$ take a radius-$L$ ball intersected with $F$. Call $e$ clean if neither ball has a pin, no other flagged edge of length greater than $S$ touches either ball, and no other flagged edge of length greater than $R$ has an endpoint within $S+2L$ of either center. Conditional on its flag, the probability that $e$ fails is at most
+\begin{equation}\label{eq:eta}
+ \eta=2(2L+1)\rho+\frac{4(2L+1)C}{S}
+             +\frac{4(2S+4L+1)C}{R}.
+\end{equation}
+Indeed, excluding $e$ itself, the sum of incident flag probabilities beyond a distance $s=S,R$ at a tested site is at most $2C\sum_{r>s}r^{-2}\le2C/s$. Sum over the two neighborhoods for each condition. Figure~\ref{fig:clean} depicts one such pair. All clean balls are pairwise more than $S$ apart, including those of the same edge. Selection depends only on pins and flags.
+\pic{clean}{A clean flagged edge. The geometry is shown with $L=1$, $S=3$, $R=11$ and center separation 12. The two hidden balls have disjoint sets of short observations. Their exterior neighbors have revealed signs. No further flagged edge meets either ball.}
+
+\begin{proposition}\label{prop:cost}
+Uniformly in $F$ and $N$, with $c_a=2a^2/(1-a^2)$,
+\begin{equation}\label{eq:cost}
+ \mathsf I(W;B_F,Y_F)
+ \le O_{\beta,a,L,S,R}(1)+c_a(z_L^2+\eta)
+       \sum_{r>R}2\min(r,3N)p_r .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\phantomsection\label{def:reference}After Lemma~\ref{lem:flag}, reveal all masked spins $Z_i=s_iX_i$ outside clean balls. These include all pins. Given pins and flags let $P_w$ be the augmented law for $W=w$ and $P_*$ the law with the mask identically positive. Pins and flags are independent of $W$. Conditionally the average of $D(P_w\Vert P_*)$ is the information plus $D(\overline P\Vert P_*)$, where $\overline P$ is the mixture over $w$. Thus it suffices to bound the average divergence.
+
+For this fixed comparison, if either center of a clean edge is within $L+S$ of either cut, reveal both balls' masked spins in both laws. Enlarging the data increases divergence. The same coordinates are added on both sides for this particular $w$. No cut-dependent choice of coordinates is supplied in the original information experiment. Since centers are distinct, at most $2(2L+2S+1)$ clean edges are affected. Each remaining ball together with its short-edge neighborhood has constant mask.
+
+\phantomsection\label{def:masked}In either law the $Z_i$ are iid uniform. Given those revealed, the inputs are $s_i s_jZ_iZ_j$ under $w$ and $Z_iZ_j$ under the reference. Edges with both endpoints revealed use independent noises. Each remaining pair of balls with its incident short observations and one flagged sign forms a separate experiment. Indeed there are no short edges between balls or other flagged edges meeting them, and the hidden signs are independent before the observations. Sharing a revealed neighbor does not couple these experiments.
+
+\phantomsection\label{def:crossing}A crossing has $s_i s_j=-1$. At length $r$ there are at most $2\min(r,H-K)$ crossings, counting edges entering and leaving the reversed interval as in Figure~\ref{fig:crossings}. For $r\le S$ a crossing of revealed sites costs $2h_r^2$ in Gaussian divergence or $2h_r\tanh h_r$ in binary divergence by the likelihood ratio. For revealed flagged crossings the cost is $2a\atanh a\le c_a$, by integrating $(1-t^2)^{-1}$ up to $a$. Noncrossings cost zero. Thus lengths at most $R$ cost a bounded amount, as do the extra clean edges revealed near the cuts. Revealed masked signs themselves have identical laws.
+\pic{crossings}{An illustration by exact enumeration of crossing starts for an interval of length five. A bond spanning both cuts has equal endpoint masks. The count saturates at twice the interval length.}
+
+\phantomsection\label{def:localmeans}For a remaining pair of balls, the short observations have the same law under both masks. Let $m_i,m_j$ be the posterior means of the central $Z$ signs given those observations and the revealed signs, before reading the flagged output. The two local experiments are conditionally independent. The flagged means are therefore $s_i s_jt$ and $t$, where $t=am_im_j$. The conditional divergence is zero for a noncrossing and for a crossing equals
+\[
+ 2t\atanh t\le c_a m_i^2m_j^2 .
+\]
+Given the exterior, averaging each square over its local observations gives a number independent of the exterior values by multiplying outputs by the known neighbor signs. It is at most $z_L$ by adding all missing observations and revealing the exterior of the full radius-$L$ interval on the line. For a ball truncated by $F$, sites missing inside the full ball remain unobserved in the smaller experiment. Conditional independence thus bounds the averaged cost by $c_a z_L^2$.
+
+Every other flagged crossing longer than $R$, apart from the bounded extra revelations, costs at most $c_a$ and requires a failed cleanliness condition. By \eqref{eq:eta} its probability is at most $p_r\eta$ for a specified edge. Sum the bounds by linearity, using $H-K\le3N$, to obtain \eqref{eq:cost}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:jump}]
+By \eqref{eq:flag} the sum in \eqref{eq:cost} divided by $2\log N$ tends to $4\beta^2/a^2$. The part $r>3N$ is bounded before division, and the rest is a harmonic sum with coefficients $r^2p_r$ tending to that limit. If $f>0$, Lemma~\ref{lem:locate} and Proposition~\ref{prop:cost} give
+\[
+ 1\le \frac{8\beta^2}{1-a^2}(z_L^2+\eta).
+\]
+All parameters were fixed during the limit in $N$. Send $R\to\infty$, $S\to\infty$, $\rho\downarrow0$, $L\to\infty$ and finally $a\downarrow0$, in that order. We obtain
+\begin{equation}\label{eq:jump}
+ f>0\quad\Longrightarrow\quad 1\le8\beta^2 z^2 .
+\end{equation}
+Theorem~\ref{th:phase} gives the bounds on $\beta_c$ and positivity at every $\beta>\beta_c$ by monotonicity. Theorem~\ref{th:pair} gives $f=z^2$ and right continuity. Letting $\beta\downarrow\beta_c$ gives the same bound at $\beta_c$ itself.
+\end{proof}

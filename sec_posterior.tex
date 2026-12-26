@@ -1,0 +1,66 @@
+\section{Conditional means and the two boundary conditions}\label{sec:posterior}
+
+\phantomsection\label{def:plant}Take independent uniform signs $X_i$ on the line. Conditional on $X$, observe independent outputs on the edges, with input $T_e=X_iX_j$. In the Gaussian case $Y_e=h_eT_e+Z_e$ with independent standard normals $Z_e$. In the binary case
+$\PP(Y_e=y\mid X)=\exp(h_eyT_e)/(2\cosh h_e)$ for $y=\pm1$. Denote all observations by $Y$ and the internal observations in $I$ by $Y_I$.
+\phantomsection\label{def:fields}For a sign $U$ and data $\mathcal D$ put
+\[
+ Q(U,\mathcal D)=\E[\E(U\mid\mathcal D)^2],\qquad
+ \mathcal D_I=\sigma(Y,X_j:j\notin I),\qquad
+ \mathcal D_\infty=\bigcap_L\mathcal D_{[-L,L]} .
+\]
+We complete the data fields and identify data with the fields they generate. For nested fields the increase in $Q$ is the squared $L^2$ distance between the two conditional means, by orthogonality.
+
+\begin{lemma}\label{lem:gauge}
+For $i,j\in I$, writing $T=X_iX_j$, one has
+\[
+ q_I(i,j)=Q(T,Y_I),\qquad
+ \E\langle\sigma_i\sigma_j\rangle_{I,+}=Q(T,\mathcal D_I),\qquad
+ \E\langle\sigma_i\rangle_{I,+}=Q(X_i,\mathcal D_I).
+\]
+In each identity the expected square of the thermal mean equals its expectation. The corresponding limiting data are $Y$ and $\mathcal D_\infty$, independently of the exhaustion. In particular $\qf(r)\le\qw(r)$. All these quantities are nondecreasing in $\beta$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:gauge}For candidate signs $x$ the posterior weight given $Y_I$ is proportional to
+$\exp(\sum_{e\subset I}h_eY_ex_ix_j)$. With the exterior revealed we also include crossing terms with $x_j=X_j$ outside. Exterior-only observations carry no further information. Make the change $\sigma_i=X_ix_i$, called the true gauge. Then $K_e=h_eT_eY_e$ has the law of $\beta J_e$. Indeed conditional on $X$ these couplings are independent with distributions independent of $X$. In the Gaussian case $K_e=h_e^2+h_eG_e$, $G_e=T_eZ_e$, and in the binary case $K_e=h_eS_e$, $S_e=T_eY_e$. The rightward bond vectors $(K_{i,i+r})_{r\ge1}$ indexed by $i$ are iid. The individual laws depend on the distance.
+
+\phantomsection\label{def:monomial}For any finite set of sites $A$ write $X_A=\prod_{i\in A}X_i$ and $\sigma_A=\prod_{i\in A}\sigma_i$. The thermal moment in the new variables is $X_A\E(X_A\mid\mathcal D)$ for the relevant data. This identity for a finite collar passes to the full exterior by martingale convergence and the field convergence in Section~\ref{sec:intro}. Taking expectations proves the identities since $X_A^2=1$.
+
+Increasing free data and decreasing wired data give the limits by the forward and reverse martingale theorems. Cofinal sequences give the same generated field and intersection respectively. For countably many monomials the limits hold simultaneously almost surely. Finite cylinder probabilities are linear combinations of these moments and retain consistency, defining the measures $\nu,\nu^+$ by extension. \phantomsection\label{def:freepost}Each is a function of the gauged disorder. If $\mu_Y$ is the conditional law of $X$ given $Y$, then $\nu$ is its image by $x\mapsto Xx$. Reversal preserves $\mu_Y$ and $\nu$. Translations commute with the conditioning in law by stationarity and uniqueness of conditional expectations. Thus the joint laws of disorder and samples from either state are stationary.
+
+\phantomsection\label{def:degrade}To decrease a positive strength from $h$ to $h'\le h$, multiply a Gaussian output by $h'/h$ and add independent centered Gaussian noise of variance $1-(h'/h)^2$. Multiply a binary output by an independent sign of mean $\tanh h'/\tanh h$. At zero strength one can generate the output independently. Conditioning on the more informative data together with the independent randomization proves monotonicity, first for finite experiments and then in the limits. This is an averaged inequality. For Gaussian correlation inequalities on the Nishimori line see Morita, Nishimori and Contucci~\cite{MNC}.
+\end{proof}
+
+\begin{lemma}\label{lem:fit}
+\phantomsection\label{def:fit}For every choice of $Y_I$-measurable signs $s_i$, set $A=|I|^{-1}\sum_{i\in I}s_iX_i$. Then
+\[
+ F(I)\ge(\E|A|)^4,\qquad
+ q_I(i,j)\ge(\E[s_is_jX_iX_j])^2 .
+\]
+Moreover $f=\inf_n F_\infty(n)$.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{def:finitepair}Put $C_{ij}^I=\E(X_iX_j\mid Y_I)$. Replacing $X_iX_j$ by $C_{ij}^I$ inside the expectation gives the pair inequality by Cauchy--Schwarz. Applying the same inequality jointly to the data and an independent uniform ordered pair gives $\E A^2\le\sqrt{F(I)}$. Jensen's inequality proves the first claim.
+
+\leavevmode\phantomsection\label{def:gram}The kernel $\qf(|i-j|)$ is positive semidefinite since every finite restriction is the limit of averaged spin Gram matrices. Realize it as inner products of unit vectors $e_i$ by quotienting the formal linear span by the null space of this form. The norm of a sum of $n$ consecutive vectors is $n\sqrt{F_\infty(n)}$. Tiling $N$ sites by such intervals with fewer than $n$ sites left over gives
+$\sqrt{F_\infty(N)}\le\sqrt{F_\infty(n)}+n/N$. Take the upper limit in $N$ and then the infimum in $n$.
+\end{proof}
+
+\begin{lemma}\label{lem:edge}
+\phantomsection\label{def:reliability}Set $h=h_e$. Each channel can be read as an input-independent reliability $A_e$ and an output sign of mean $A_eT_e$ conditional on the input and reliability. Here $A_e=\tanh h$ for binary bonds and $A_e=\tanh(h|Y_e|)$ for Gaussian bonds. Let $p_e=\E A_e^2$. After any other observations independent of this channel given its input, the mean gain in $Q$ for a target sign from the underlying spins is at most $p_e$ times the gain from learning $T_e$ exactly, and
+\[
+ p_e\le 1-e^{-h^2}\le h^2 .
+\]
+\end{lemma}
+\begin{proof}
+\phantomsection\label{def:update}The Gaussian likelihood ratio gives the stated sign law, and the magnitude has the same distribution for either input. At $h=0$ the output is immaterial. Given the other data let $x,m,c$ be the means of $T_e,U,UT_e$ respectively, for target $U$. At reliability $a$ the updated means of $U$ are $(m\pm ac)/(1\pm ax)$ with probabilities $(1\pm ax)/2$. Subtracting $m^2$ from their mean square gives
+\begin{equation}\label{eq:gain}
+ \frac{a^2(c-mx)^2}{1-a^2x^2}.
+\end{equation}
+For $|x|<1$ this is at most $a^2$ times its value at $a=1$. For $|x|=1$ the input is known and both gains vanish. Averaging proves the comparison. The gain from exact revelation is at most one.
+
+Integrating $\tanh t\le t$ gives $\cosh h\le e^{h^2/2}$, proving the binary bound. For the Gaussian magnitude we may average over uniform inputs, giving output density equal to the standard normal density times $e^{-h^2/2}\cosh(hy)$. With $Z$ standard normal, Jensen's inequality yields
+$1-p_e=e^{-h^2/2}\E[1/\cosh(hZ)]\ge e^{-h^2/2}/\E\cosh(hZ)=e^{-h^2}$.
+\end{proof}
+\phantomsection\label{def:triangle}For an example, on three sites a revelation connects the end sites either directly or by both shorter edges. The comparison probability is $p_{13}+(1-p_{13})p_{12}p_{23}$, writing $p_{ij}=p_{\{i,j\}}$. Figure~\ref{fig:triangle} compares this with the thermal mean.
+\pic[.82]{triangle}{Exact enumeration on three sites, an illustration. The solid curve averages the free end-to-end correlation over all eight binary bond assignments. The marks give its second moment. The dashed curve uses independent exact parity revelations with probabilities $p_e$.}

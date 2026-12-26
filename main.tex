@@ -1,0 +1,54 @@
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[section]{placeins}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{enumitem}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\newcommand{\qf}{q_{\mathrm f}}
+\newcommand{\qw}{q_{\mathrm w}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\atanh}{\operatorname{arctanh}}
+\newcommand{\pic}[3][.91]{\begin{figure}[htbp]\centering
+\includegraphics[width=#1\linewidth]{figures/#2.pdf}
+\caption{#3}\label{fig:#2}\end{figure}}
+
+\title{Order and the inverse-square jump in the Nishimori spin glass chain}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\pdflinkmargin=0pt
+\begin{document}
+\maketitle
+\input{sec_intro}
+\input{sec_posterior}
+\input{sec_blocks}
+\input{sec_absence}
+\input{sec_boundary}
+\input{sec_walls}
+\input{sec_tail}
+\input{sec_entropy}
+\input{sec_back}
+\end{document}

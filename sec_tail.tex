@@ -1,0 +1,36 @@
+\section{The free state, overlap and spin tail}\label{sec:tail}
+
+Pair means alone do not determine all even moments, as Figure~\ref{fig:parity} illustrates. The extra information here is that pair equality persists under a change of any one bond.
+
+\subsection{A change of one bond}
+\begin{lemma}\label{lem:even}
+Under the hypotheses of Theorem~\ref{th:tail}, the limiting states agree almost surely on all even monomials. At $z=0$ they agree on all monomials.
+\end{lemma}
+\begin{proof}
+At $\beta=0$ both laws are uniform product measures. Otherwise for every pair $e$ the squared distance between its posterior means given $\mathcal D_\infty$ and $Y$ is, in $L^2$, $\qw(r)-\qf(r)=0$ by Theorem~\ref{th:pair}. Multiplication by $T_e$ gives equality of the thermal means. If $z=0$, each wired single-site posterior mean vanishes almost surely by its second moment, and free single means vanish by reversal.
+
+\phantomsection\label{def:bondchange}Suppose the states agree almost surely on a monomial $F$. Change $K_e$ by $d=1$ in the Gaussian case or $d=-2K_e$ in the binary case. Since $\beta>0$, the resulting disorder law is equivalent to the original one, by the positive Gaussian density or the two positive sign probabilities. Equality for $F$ therefore holds also after the change. Put $\sigma_e=\sigma_i\sigma_j$. In the changed free state the expectation is
+\begin{equation}\label{eq:change}
+ \frac{\nu(F)+\tanh(d)\nu(F\sigma_e)}
+      {1+\tanh(d)\nu(\sigma_e)} .
+\end{equation}
+This follows by multiplying the finite weights by $\cosh d(1+\sigma_e\tanh d)$ in volumes containing $e$ and passing to the local limit. The same identity holds for $\nu^+$. The denominators agree and are positive since $|\tanh d|<1$. As $\tanh d\ne0$, equality follows for $F\sigma_e$. Start with the constant monomial and multiply by successive pairs for even cardinality. At $z=0$ start also with each singleton to cover odd cardinality. All intersections needed are countable.
+\end{proof}
+
+\pic[.83]{parity}{An illustration by exact enumeration. Uniform signs on four sites and uniform signs subject to product $+1$ agree on pairs. A tilt on pair $12$ separates their means on pair $34$. Lemma~\ref{lem:even} uses equality after the change of bond as well.}
+
+\subsection{Spatial laws}
+\phantomsection\label{def:joint}Under the joint law of disorder and a plus sample, $\E\nu^+(B_n)=z$ by translation invariance and Lemma~\ref{lem:gauge}. The second moment is the triangular average of $\qw$, tending to $z^2$ by Theorem~\ref{th:pair}. Thus $B_n\to z$ in $L^2$ under this joint law. Products of coordinates form an orthogonal basis under the uniform measure on a finite cube, and reversal kills the odd coefficients of even functions. Lemma~\ref{lem:even} therefore transfers the expectation of $(|B_n|-z)^2$ to the free law, where it tends to zero since $z\ge0$.
+
+The stationary ergodic theorem gives almost sure convergence of the signed averages under the joint free law, without assuming ergodicity. By the preceding $L^2$ convergence the absolute value of their limit is $z$. Fubini and reversal give the stated distribution for almost every disorder.
+
+\phantomsection\label{def:replicas}For the overlap use the Nishimori identity of Nishimori and Sherrington~\cite{NS}. Indeed, given $Y$, take $X,x,x'$ independently with common law $\mu_Y$. Given $X,Y$ the two samples $Xx,Xx'$ have product law $\nu\otimes\nu$, depending only on the gauged disorder. Their overlap process $(x_ix'_i)_i$ has the same averaged law as $(X_ix_i)_i$ by conditional exchangeability. This transfers existence of the signed limit and its absolute value. By Fubini these hold for almost every disorder, and reversal of one sample gives equal weights.
+
+\subsection{Conditioning on the spin tail}
+\begin{proof}[Completion of the proof of Theorem~\ref{th:tail}]
+\phantomsection\label{def:disintegrate}Undo the factor $X_A$ in Lemma~\ref{lem:even}. For all even monomials of $X$, and for all monomials when $z=0$, the conditional means given $Y$ and $\mathcal D_\infty$ coincide almost surely. To pass to a fixed $Y$, first disintegrate at each finite interval $I$. The mean given $Y$ and the exterior is a version of the mean under $\mu_Y$ given its exterior coordinates. Indeed test against each exterior cylinder and an arbitrary bounded function of $Y$, then use the countable cylinder algebra and monotone class extension. Intersect over intervals and monomials. By Fubini the almost sure reverse martingale limits from the joint law hold for $\mu_Y$-almost every sample for almost every $Y$. Applying the reverse martingale theorem under each such $\mu_Y$ identifies these limits as its spin-tail conditional means.
+
+\phantomsection\label{def:projection}Even local functions are dense in the even part of $L^2(\mu_Y)$ by cylinder approximation followed by averaging with the reversed function. Tail projection is a contraction, so every even tail indicator equals its constant expectation almost surely. For $z=0$ the same density argument without symmetrization gives triviality of the full tail. Multiplication by fixed $X$ preserves the tail and commutes with reversal, hence these conclusions hold for $\nu$.
+
+\phantomsection\label{def:atoms}For $z>0$ the events $A_\pm=\{\lim B_n=\pm z\}$ are tail events since finite changes leave the limit unchanged. They are exchanged by reversal and have mass $1/2$ each. For a tail event $E\subset A_+$ its union with its reversal is even and has mass $2\nu(E)$, necessarily zero or one. This proves atomicity of $A_+$, and reversal transfers it to $A_-$. Together they exhaust the measure.
+\end{proof}

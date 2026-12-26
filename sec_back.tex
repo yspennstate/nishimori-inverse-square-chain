@@ -1,0 +1,118 @@
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{The critical point below exponent two.} Is $f(\beta_c)=0$ for $1<\alpha<2$? For the ferromagnet with interaction $r^{-\alpha}$ the magnetization is continuous in this range~\cite{ADS}. That proof uses random currents, which need ferromagnetic couplings. The cut comparison of Section~\ref{sec:walls} uses the exponent two and says nothing here.
+
+\item \emph{The size of the jump.} At $\alpha=2$, is $8\beta_c^2m^2(\beta_c)=1$? The comparison of two cuts with the bonds that cross them gives a lower bound only.
+
+\item \emph{Free and plus limits below exponent $3/2$.} Is $\qf(r)=\qw(r)$ for $1<\alpha<3/2$ at every $\beta$? In Section~\ref{sec:boundary} the cost of changing the boundary condition is compared with a fluctuation of order $\sqrt n$. Below $3/2$ the bound $n^{2-\alpha}$ for that cost is larger, and the comparison gives no information.
+
+\item \emph{Other states.} Theorem~\ref{th:tail} describes the free and plus limits. Which other limits can arise along volumes or boundary conditions that depend on the disorder? The identities used here express correlations in these two states as conditional means, and we have no such formula for a general boundary condition.
+
+\item \emph{Away from the Nishimori line.} Do long-range order at $\alpha=2$ and a jump of the order parameter persist when the mean and the variance of the bonds are varied separately? Each step above uses the identity between correlations and squared conditional means, which holds only on this line. For centered Gaussian bonds, order for $1<\alpha<2$ is proved in~\cite{centered}.
+\end{enumerate}
+
+\section*{Code availability}
+The source of this paper and the scripts that draw its figures are at
+\url{https://github.com/yspennstate/nishimori-inverse-square-chain}. The Math Brain program within which
+the research was done is described at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{shmalo_math_brain_github,shmalo_math_brain_zenodo} and the Brain framework~\cite{shmalo_brain_framework_github}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Fewer than ten AI agents took part. One Codex agent (OpenAI, \texttt{gpt-6.3-astra}, high effort) found the theorems and proofs over several rounds of work. Two further Codex agents refereed them, each starting from the written proofs alone, and another wrote the manuscript and prepared the figures. Claude agents (\texttt{claude-sonnet-5-6}) checked the first proof by hand, checked the manuscript and passed the work between the other agents through shared files. Yitzchak Shmalo set the research direction and priorities. No proof assistant verified the theorems. The author takes full responsibility.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{ADS}
+M.~Aizenman, H.~Duminil-Copin, and V.~Sidoravicius,
+\emph{Random currents and continuity of Ising model's spontaneous magnetization},
+Comm. Math. Phys. 334 (2015), 719--742,
+\href{https://arxiv.org/abs/1311.1937}{arXiv:1311.1937}.
+
+\bibitem{AB}
+E.~Abbe and E.~Boix-Adser\`a,
+\emph{An information-percolation bound for spin synchronization on general graphs},
+Ann. Appl. Probab. 30 (2020), 1066--1090,
+\href{https://arxiv.org/abs/1806.03227}{arXiv:1806.03227} (as E.~Abbe and E.~Boix).
+
+\bibitem{grid}
+E.~Abbe, L.~Massouli\'e, A.~Montanari, A.~Sly, and N.~Srivastava,
+\emph{Group synchronization on grids}, Math. Stat. Learn. 1 (2018), 227--256,
+\href{https://arxiv.org/abs/1706.08561}{arXiv:1706.08561}.
+
+\bibitem{ACCN}
+M.~Aizenman, J.~T.~Chayes, L.~Chayes, and C.~M.~Newman,
+\emph{Discontinuity of the magnetization in one-dimensional $1/|x-y|^2$ Ising and Potts models},
+J. Stat. Phys. 50 (1988), 1--40,
+\href{https://doi.org/10.1007/BF01022985}{doi:10.1007/BF01022985}.
+
+\bibitem{AW}
+M.~Aizenman and J.~Wehr,
+\emph{Rounding of first-order phase transitions in systems with quenched disorder},
+Phys. Rev. Lett. 62 (1989), 2503--2506,
+\href{https://doi.org/10.1103/PhysRevLett.62.2503}{doi:10.1103/PhysRevLett.62.2503}.
+
+\bibitem{DGT}
+H.~Duminil-Copin, C.~Garban, and V.~Tassion,
+\emph{Long-range models in 1D revisited},
+Ann. Inst. Henri Poincar\'e Probab. Stat. 60 (2024), 232--241,
+\href{https://arxiv.org/abs/2011.04642}{arXiv:2011.04642}.
+
+\bibitem{GSV}
+D.~Guo, S.~Shamai (Shitz), and S.~Verd\'u,
+\emph{Mutual information and minimum mean-square error in Gaussian channels},
+IEEE Trans. Inform. Theory 51 (2005), 1261--1282,
+\href{https://arxiv.org/abs/cs/0412108}{arXiv:cs/0412108}.
+
+\bibitem{MNC}
+S.~Morita, H.~Nishimori, and P.~Contucci,
+\emph{Griffiths inequalities for the Gaussian spin glass},
+J. Phys. A Math. Gen. 37 (2004), L203--L209,
+\href{https://arxiv.org/abs/cond-mat/0403625}{arXiv:cond-mat/0403625}.
+
+\bibitem{NS}
+H.~Nishimori and D.~Sherrington,
+\emph{Absence of replica symmetry breaking in a region of the phase diagram of the Ising spin glass},
+AIP Conf. Proc. 553 (2001), 67--72,
+\href{https://arxiv.org/abs/cond-mat/0008139}{arXiv:cond-mat/0008139}.
+
+\bibitem{OO}
+M.~Okuyama and M.~Ohzeki,
+\emph{Existence of a phase transition in the one-dimensional Ising spin glass model with long-range interactions on the Nishimori line},
+J. Phys. A Math. Theor. 59 (2026), 305204,
+\href{https://arxiv.org/abs/2604.07130}{arXiv:2604.07130}.
+
+\bibitem{centered}
+M.~Okuyama and M.~Ohzeki,
+\emph{Existence of a spin-glass phase in Ising spin glasses with long-range interactions in arbitrary dimensions},
+preprint (2026), \href{https://arxiv.org/abs/2612.40486}{arXiv:2612.40486}.
+
+\bibitem{Pei}
+Y.~R.~Pei,
+\emph{Dancing with frustration. Short-range Ising spin glasses: what is proved, what is believed, and where proofs break},
+\href{https://peabrane.github.io/files/pei-2026-dancing-with-frustration.pdf}{review manuscript}, November 2026.
+
+\bibitem{shmalo_math_brain_github}
+Y.~Shmalo,
+\emph{Math Brain: description of the method},
+2026, \url{https://github.com/yspennstate/math-brain-public}, commit \texttt{1c676c4d0701}.
+
+\bibitem{shmalo_math_brain_zenodo}
+Y.~Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+November 2026, \href{https://doi.org/10.5281/zenodo.24156239}{doi:10.5281/zenodo.24156239}.
+
+\bibitem{shmalo_brain_framework_github}
+Y.~Shmalo,
+\emph{Brain Framework: description of the method},
+2026, \url{https://github.com/yspennstate/brain-framework-public}, commit \texttt{f9dc6dbf2fc5}.
+\end{thebibliography}
+
+\input{sec_notation}

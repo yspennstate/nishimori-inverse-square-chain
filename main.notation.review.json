@@ -1,0 +1,289 @@
+{
+ "source": "3ba6b33c8b3e92d79d9eb036e3fdaddeb48fc8b98b9253748fedd025822b9c33",
+ "items": {
+  "70:target-row-3@def:model": {
+   "row": 3,
+   "reason": "The sign value s appears where the binary law of the bonds is written."
+  },
+  "70:target-row-5@def:model": {
+   "row": 5,
+   "reason": "The couplings J_e are given their laws in the lines right after."
+  },
+  "70:target-row-6@def:law": {
+   "row": 6,
+   "reason": "The normal law and the binary sign are written in the displayed laws."
+  },
+  "70:target-row-11@def:order": {
+   "row": 11,
+   "reason": "The variance symbol is used where the bond moments are first bounded."
+  },
+  "70:target-row-18@def:conventions": {
+   "row": 18,
+   "reason": "Logarithm and order notation are fixed by the conventions paragraph here."
+  },
+  "70:target-row-19@def:order": {
+   "row": 19,
+   "reason": "The limit of intervals is written in the displayed definitions here."
+  },
+  "70:target-row-22@th:phase": {
+   "row": 22,
+   "reason": "The theorem chooses m_0 and then defines delta in its second part."
+  },
+  "70:target-row-23@th:phase": {
+   "row": 23,
+   "reason": "The critical inverse temperature is named in the statement of this theorem."
+  },
+  "70:target-row-27@th:tail": {
+   "row": 27,
+   "reason": "The second replica sigma prime enters the displayed overlap in the theorem."
+  },
+  "70:target-row-55@def:band": {
+   "row": 55,
+   "reason": "The intervals U and V of a band are chosen two paragraphs below."
+  },
+  "70:target-row-56@def:band": {
+   "row": 56,
+   "reason": "The site signs g and the score B are set just below."
+  },
+  "70:target-row-63@def:holes": {
+   "row": 63,
+   "reason": "The bad probability is bounded in the lemma on holes that follows."
+  },
+  "70:target-row-72@def:pexpose": {
+   "row": 72,
+   "reason": "The endpoints u and v appear in the conditions of the exposure rule."
+  },
+  "70:target-row-82@lem:response": {
+   "row": 82,
+   "reason": "The constant appears in the displayed bound of the response lemma."
+  },
+  "70:target-row-84@eq:restore": {
+   "row": 84,
+   "reason": "The constant B_a is defined in the sentence following the display."
+  },
+  "64:\\coth@sec:blocks": {
+   "row": 0,
+   "reason": "The hyperbolic cotangent is the standard function, not paper notation."
+  },
+  "70:r^{-\\alpha}": {
+   "row": 2,
+   "reason": "A power of the distance r listed in this row."
+  },
+  "70:\\beta_c^2": {
+   "row": 23,
+   "reason": "The square of the critical inverse temperature in this row."
+  },
+  "70:\\beta^2": {
+   "row": 4,
+   "reason": "The square of the inverse temperature listed in this row."
+  },
+  "70:\\sigma": {
+   "row": 3,
+   "reason": "The whole configuration of the Ising spins of this row."
+  },
+  "70:\\sigma_j": {
+   "row": 3,
+   "reason": "An Ising spin as in this row, at site j."
+  },
+  "70:r^{-\\alpha/2}": {
+   "row": 7,
+   "reason": "The decay factor inside the bond strength of this row."
+  },
+  "70:h_e^2": {
+   "row": 7,
+   "reason": "The square of the bond strength listed in this row."
+  },
+  "70:L^2": {
+   "row": 96,
+   "reason": "The usual space of square integrable random variables, a standard name."
+  },
+  "70:\\sigma_0": {
+   "row": 3,
+   "reason": "The Ising spin of this row at the origin site."
+  },
+  "70:n^{-2}": {
+   "row": 19,
+   "reason": "A power of the interval length n of this row."
+  },
+  "70:\\mathrmw": {
+   "row": 14,
+   "reason": "The upright subscript w marks the plus boundary quantities."
+  },
+  "70:r^{-2}": {
+   "row": 2,
+   "reason": "A power of the distance r listed in this row."
+  },
+  "70:z^2": {
+   "row": 17,
+   "reason": "The square of the limit z listed in this row."
+  },
+  "70:X_j": {
+   "row": 30,
+   "reason": "A planted sign as in this row, at site j."
+  },
+  "70:\\mathcalD_{[-L,L]}": {
+   "row": 34,
+   "reason": "The conditioning field of this row for the interval from -L to L."
+  },
+  "70:x_i": {
+   "row": 36,
+   "reason": "A possible value of the sign at site i, as in this row."
+  },
+  "70:x_j": {
+   "row": 36,
+   "reason": "A possible value of the sign at site j, as in this row."
+  },
+  "70:s_j": {
+   "row": 42,
+   "reason": "The sign s of this row taken at site j."
+  },
+  "70:A_e^2": {
+   "row": 45,
+   "reason": "The square of the quantity A_e listed in this row."
+  },
+  "70:e^{-h^2}": {
+   "row": 80,
+   "reason": "An exponential of the square of the number h of this row."
+  },
+  "70:h^2": {
+   "row": 80,
+   "reason": "The square of the number h listed in this row."
+  },
+  "70:a^2": {
+   "row": 80,
+   "reason": "The square of the number a listed in this row."
+  },
+  "70:x^2": {
+   "row": 46,
+   "reason": "The square of the variable x listed in this row."
+  },
+  "70:e^{-h^2/2}": {
+   "row": 80,
+   "reason": "An exponential of the square of the number h of this row."
+  },
+  "70:p_{13}": {
+   "row": 47,
+   "reason": "The quantity of this row taken at a particular index."
+  },
+  "70:M^4": {
+   "row": 48,
+   "reason": "A power of the quantity listed in this row."
+  },
+  "70:M^2": {
+   "row": 48,
+   "reason": "A power of the quantity listed in this row."
+  },
+  "70:M^{-12}": {
+   "row": 48,
+   "reason": "A power of the quantity listed in this row."
+  },
+  "70:Y_{xy}": {
+   "row": 31,
+   "reason": "The quantity of this row taken at a particular index."
+  },
+  "70:X_x": {
+   "row": 30,
+   "reason": "The quantity of this row taken at a particular index."
+  },
+  "70:P^4": {
+   "row": 58,
+   "reason": "A power of the quantity listed in this row."
+  },
+  "70:P^2": {
+   "row": 58,
+   "reason": "A power of the quantity listed in this row."
+  },
+  "70:L_j": {
+   "row": 49,
+   "reason": "The quantity of this row taken at a particular index."
+  },
+  "70:e^{-22\\lambda}": {
+   "row": 54,
+   "reason": "An exponential of the number lambda of this row."
+  },
+  "70:e^{-38\\lambda}": {
+   "row": 54,
+   "reason": "An exponential of the number lambda of this row."
+  },
+  "70:e^{-t}": {
+   "row": 0,
+   "reason": "A real variable used only inside this inequality."
+  },
+  "70:e^{-1}": {
+   "row": 0,
+   "reason": "The base of natural logarithms, a standard constant."
+  },
+  "70:O_\\beta": {
+   "row": 18,
+   "reason": "The order symbol of this row, constant depending on beta."
+  },
+  "70:n^{2-\\alpha}": {
+   "row": 19,
+   "reason": "A power of the interval length n of this row."
+  },
+  "70:\\atanh": {
+   "row": 0,
+   "reason": "The inverse hyperbolic tangent is a standard function."
+  },
+  "70:F_a''": {
+   "row": 84,
+   "reason": "The second derivative of the function in this row."
+  },
+  "70:t^2": {
+   "row": 0,
+   "reason": "A real variable used only inside this inequality."
+  },
+  "70:M_i^2": {
+   "row": 88,
+   "reason": "A power of the quantity listed in this row."
+  },
+  "70:U_0": {
+   "row": 88,
+   "reason": "The quantity of this row taken at a particular index."
+  },
+  "70:U_r": {
+   "row": 88,
+   "reason": "The quantity of this row taken at a particular index."
+  },
+  "70:M_0^2": {
+   "row": 88,
+   "reason": "A power of the quantity listed in this row."
+  },
+  "70:M_r^2": {
+   "row": 88,
+   "reason": "A power of the quantity listed in this row."
+  },
+  "70:z_L^2": {
+   "row": 17,
+   "reason": "A power of the quantity listed in this row."
+  },
+  "70:Y_F": {
+   "row": 94,
+   "reason": "The observations attached to the set F of this row."
+  },
+  "70:X'_i": {
+   "row": 95,
+   "reason": "The quantity of this row taken at a particular index."
+  },
+  "70:V^2": {
+   "row": 95,
+   "reason": "A power of the quantity listed in this row."
+  },
+  "70:h_r^2": {
+   "row": 7,
+   "reason": "A power of the quantity listed in this row."
+  },
+  "70:r^2": {
+   "row": 2,
+   "reason": "A power of the quantity listed in this row."
+  },
+  "70:Z_j": {
+   "row": 111,
+   "reason": "The quantity of this row taken at a particular index."
+  },
+  "70:B^2": {
+   "row": 123,
+   "reason": "A power of the quantity listed in this row."
+  }
+ }
+}

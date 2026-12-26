@@ -1,0 +1,96 @@
+\begin{abstract}
+We study the one-dimensional Ising spin glass on the Nishimori line with independent Gaussian or binary bonds. At distance $r$ the Gaussian variance and the binary second moment both equal $4r^{-\alpha}$, where $\alpha$ is the decay exponent. For $1<\alpha\le2$ there is long-range order at low temperature and none at high temperature. For $\alpha>2$ there is no order at finite inverse temperature. At $\alpha=2$ the infinite-distance averaged correlation jumps from zero to at least $1/(8\beta_c^2)$ at the critical inverse temperature $\beta_c$. The proof compares the information needed to locate two sign changes with the information carried by bonds crossing them. For $\alpha\ge3/2$ free and plus exterior limits agree on all even local functions. We determine the spin tail and the laws of spatial magnetization and two-replica overlap in the free limiting state.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Okuyama and Ohzeki~\cite[Theorems 2 and 3]{OO} proved low-temperature order for the Gaussian chain on the Nishimori line for $1<\alpha<3/2$ and absence of order for $32\beta^2\zeta(\alpha)<1$. They asked in Section VI whether the transition persists for $3/2\le\alpha\le2$. Theorem~\ref{th:phase} answers their existence question and Open Problem 12.19(a) of Y.~R.~Pei~\cite[p.~155]{Pei} affirmatively throughout this interval. It also treats binary disorder. Okuyama and Ohzeki~\cite{centered} also prove spin-glass order for centered Gaussian bonds, a different model whose one-dimensional range in that theorem is $1<\alpha<2$.
+
+At inverse-square decay the ferromagnetic Ising model has a discontinuity of the magnetization, as proved by Aizenman, Chayes, Chayes and Newman~\cite{ACCN}. Duminil-Copin, Garban and Tassion~\cite[Theorems 1 and 4, Corollary 5]{DGT} give related bounds for percolation and the ferromagnet. For signed interactions the information-percolation bound of Abbe and Boix~\cite[Theorem 3.6 in the preprint]{AB} controls correlations from above. A jump in connectivity therefore gives no lower bound on the size of a jump here. We obtain such a bound by estimating how well two randomly placed cuts can be located from sparse spin observations.
+
+\subsection{Model, notation and limits}
+\phantomsection\label{def:model}Intervals of sites contain all integers between their endpoints. Let $\alpha>1$, $0\le\beta<\infty$ and $\sigma_i\in\{-1,1\}$ for $i\in\Z$. In a finite interval $I$ the free Hamiltonian is
+\[
+ H_I(\sigma)=-\sum_{i,j\in I,\ i<j}J_{ij}\sigma_i\sigma_j .
+\]
+\phantomsection\label{def:law}The bonds are independent. With $e=\{i,j\}$, $r=|i-j|$, $h_r=2\beta r^{-\alpha/2}$ and $h_e=h_r$, the two choices are
+\begin{align}
+ J_e &\sim \mathcal N(4\beta r^{-\alpha},4r^{-\alpha}),\label{eq:gauss}\\
+ J_e &=2r^{-\alpha/2}S_e,\qquad
+ \PP(S_e=s)=e^{h_es}/(2\cosh h_e),\quad s=\pm1.\label{eq:sign}
+\end{align}
+In \eqref{eq:gauss} the second argument is the variance, as in~\cite[(1)--(3)]{OO}. Varying $\beta$ changes the disorder law along with the Gibbs weights. There is no external field.
+
+\phantomsection\label{def:boundary}Write $K_e=\beta J_e$. Free expectation $\langle\cdot\rangle_{I,\mathrm f}$ uses weights $e^{-\beta H_I}$. For plus exterior, denoted by $\langle\cdot\rangle_{I,+}$, add $\sum_{i\in I,j\notin I}K_{ij}\sigma_i$ to the exponent, taking a finite exterior collar first and then increasing it to the whole exterior. For fixed $i$, the means and variances of the terms in the field are summable since $|\E K_e|,\Var K_e\le h_e^2$. The centered partial sums are bounded in $L^2$ and converge almost surely and in $L^2$ by martingale convergence. This defines the expectation for each fixed interval.
+
+\phantomsection\label{def:order}Let $\E$ denote disorder average, or joint expectation when further variables are present, and $\PP$ the corresponding probability. Put
+\begin{align*}
+ q_I(i,j)&=\E\langle\sigma_i\sigma_j\rangle_{I,\mathrm f},&
+ F(I)&=|I|^{-2}\sum_{i,j\in I}q_I(i,j),\\
+ \qf(r)&=\lim_{I\uparrow\Z}q_I(0,r),&
+ \qw(r)&=\lim_{I\uparrow\Z}\E\langle\sigma_0\sigma_r\rangle_{I,+},\\
+ F_\infty(n)&=n^{-2}\sum_{i,j=1}^n\qf(|i-j|),&
+ f(\beta)=m^2(\beta)&=\lim_{n\to\infty} F_\infty(n).
+\end{align*}
+All block sums include the diagonal. Order means $f>0$. The order of limits is that of the block prescription in~\cite[(17)--(22)]{OO}, with ordinary intervals on the line. We also give a separate estimate for $F(I)$ when the averaging block fills the volume.
+\phantomsection\label{def:z}Set
+\[
+ z_L=\E\langle\sigma_0\rangle_{[-L,L],+},\qquad z=\lim_{L\to\infty}z_L .
+\]
+The subscript $\mathrm w$ stands for the wired experiment of Section~\ref{sec:posterior}, in which the exterior is known.
+
+\phantomsection\label{def:conventions}We use natural logarithms. Constants in $O(\cdot)$ bounds may depend on the fixed model parameters and the subscripts indicated, independently of the varying size. We write $o(1)$ for a quantity tending to zero in the specified limit and $\mathbf1_E$ for the indicator of $E$.
+
+\subsection{Results}
+The transition is defined by the positivity of the free block limit. Figure~\ref{fig:phase} shows the additional constraint at exponent two.
+\begin{theorem}\label{th:phase}
+For either law the limits above exist. The order $f$ is nondecreasing in $\beta$. If $8\beta^2\zeta(\alpha)<1$, or if $\alpha=2$ and $\beta\le1/2$, or if $\alpha>2$, then $\qf(r)\to0$ as $r\to\infty$ and $f=0$. Here $\zeta(\alpha)=\sum_{r\ge1}r^{-\alpha}$.
+
+For $1<\alpha\le2$ and $\beta\ge1024$, choose an integer $m_0\ge20$ with $2^{m_0/2}\ge1024$ and $16m_0\log 2\le2\beta$. Put
+\begin{equation}\label{eq:delta}
+ \delta=2^{-12m_0}+\tfrac83\,2^{-2m_0}.
+\end{equation}
+Then
+\[
+ f\ge(1-\delta)^4,\qquad
+ \qf(r)\ge(1-2\delta)^2\quad(r\ge0),\qquad
+ \liminf_{n\to\infty}F([1,n])\ge(1-3\delta)^4.
+\]
+In particular $f\to1$ as $\beta\to\infty$ and
+$\beta_c=\inf\{\beta:f(\beta)>0\}$ lies in $(0,1024]$.
+\end{theorem}
+
+In words: if the couplings decay no faster than $r^{-2}$, then at low temperature the relative orientation of two spins is still visible in the Gibbs measure however far apart they are, while at high temperature, or for faster decay at any temperature, it is forgotten. The proof of order groups spins into blocks, lets the bonds between two blocks vote on their relative sign, and shows that the chance of a wrong vote, added over all larger scales, stays small.
+
+For example, at $\alpha=2$ the high-temperature assertion includes $\beta=1/2$. The lower bound at $\beta=1024$ holds even when the free averaging interval fills the sample. Neither bound locates the transition exactly.
+
+\begin{theorem}\label{th:pair}
+For $\alpha>1$, $\lim_{r\to\infty}\qw(r)=z^2$ and $z$ is nondecreasing and right continuous in $\beta$. For $\alpha\ge3/2$ one has $\qf(r)=\qw(r)$ for every $r$. This common value is continuous in $\beta$ at fixed $r$, and
+$\lim_{r\to\infty}\qf(r)=f=z^2$.
+\end{theorem}
+
+\begin{theorem}\label{th:jump}
+For $\alpha=2$, $1/2\le\beta_c\le1024$ and
+\[
+ \lim_{r\to\infty}\qf(r)=m^2(\beta)
+ \begin{cases}
+ =0 & (0\le\beta<\beta_c),\\
+ \ge 1/(8\beta^2)&(\beta_c\le\beta<\infty).
+ \end{cases}
+\]
+In particular $z(\beta_c)\ge1/(\sqrt8\,\beta_c)$.
+\end{theorem}
+\pic{phase}{The inverse-square conclusion. The solid curve gives the lower bound in Theorem~\ref{th:jump}. Monotonicity carries the bound at $\beta_c$ to the whole ordered interval (dashed line). The shading leaves the actual jump size undetermined. Both axes are schematic.}
+
+\phantomsection\label{def:state}Write $\nu$ and $\nu^+$ for the almost sure local limits along a fixed increasing exhaustion with free and plus exterior conditions. The spin tail is $\mathcal T=\bigcap_{L\ge1}\sigma(\sigma_i:|i|>L)$, understood modulo null sets.
+\begin{theorem}\label{th:tail}
+Fix $\alpha\ge3/2$ and finite $\beta\ge0$. For almost every disorder, $\nu$ and $\nu^+$ agree on every even local function, and on all local functions if $z=0$. Under $\nu$ and under $\nu\otimes\nu$, respectively,
+\[
+ B_n=\frac1n\sum_{i=1}^n\sigma_i,\qquad
+ O_n=\frac1n\sum_{i=1}^n\sigma_i\sigma'_i
+\]
+converge almost surely. Each limit has law $(\delta_z+\delta_{-z})/2$, where $\delta_x$ is unit mass at $x$. Under $\nu$, $\mathcal T$ is trivial if $z=0$. If $z>0$ it has exactly two atoms exchanged by global reversal, distinguished by the sign of $\lim B_n$.
+\end{theorem}
+\phantomsection\label{def:even}Here even means invariant under simultaneous reversal of all spins. These conclusions concern spatial averages in the limiting state. They leave open the behavior under other choices of boundary condition and the critical value of $f$ for $1<\alpha<2$.
+
+Section~\ref{sec:posterior} expresses correlations as squared conditional means. Sections~\ref{sec:blocks} and~\ref{sec:absence} prove Theorem~\ref{th:phase} by fitting signs on nested intervals and by comparison with percolation. At exponent two, one comparison between two intervals of comparable length has only bounded accuracy. Summing votes at many dyadic distances from their common boundary gives a summable error over scales. To identify the order parameter, Section~\ref{sec:boundary} compares a sum of local responses to the change in free energy at the boundary. At $\alpha=3/2$ a small shift of the disorder is needed. In the cut experiment of Section~\ref{sec:walls}, a well separated crossing bond has two independent local estimates of its endpoints. Their product gives the factor $z^2$ in the jump bound. Section~\ref{sec:tail} deduces the spatial and tail laws from the boundary comparison. Section~\ref{sec:entropy} gives an alternative argument away from criticality.

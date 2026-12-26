@@ -1,0 +1,90 @@
+\section{Recovering signs on intervals}\label{sec:blocks}
+
+Assume $1<\alpha\le2$ and $\beta\ge1024$. We use a multiscale fit as in grid synchronization~\cite{grid}. The use of dense adjacent intervals and tests across a defect is motivated by~\cite[Section 2.3]{DGT}. Here two possible explanations of the data may disagree on the location of a defect. We must compare their signs outside both proposed locations.
+
+\subsection{Scales and orientations}
+\phantomsection\label{def:scales}Choose $m_0$ as in Theorem~\ref{th:phase}. Both $20$ and $\lfloor\beta/32\rfloor$ are admissible. For $m\ge m_0$ set
+\[
+ M=2^m,\quad K=M^4,\quad E_m=4M^2,\quad
+ L_{m_0-1}=1,\quad L_m=K L_{m-1}.
+\]
+Here $K$ counts children and has no edge index. Figure~\ref{fig:scales} shows the nesting. Fit each interval of length $L_m$ from its own internal observations. At the base start with $+1$ on the left and propagate by multiplying by successive nearest-neighbor output signs, taking zero as positive. Call a base interval good if the result is exact up to one sign. A Gaussian step fails with probability at most $e^{-2\beta^2}$ by the exponential moment bound, a binary step fails with probability $1/(1+e^{4\beta})$. Thus the base failure probability is at most $K e^{-2\beta}\le M^{-12}$.
+
+\phantomsection\label{def:good}At the next levels the parent assigns a multiplier $u_i=\pm1$ to each child $i$ and retains its fit multiplied by $u_i$. On a good child let $v_i$ be the sign of its overlap with truth. A parent is good if there exists $\xi=\pm1$ with $\xi u_i=v_i$ on at least $K-E_m$ good children. This is a property used to analyze the fit. Neither truth nor goodness is observed. Inductively the overlap in the orientation $\xi$ is at least
+\begin{equation}\label{eq:loss}
+ 1-\sum_{j=m_0+1}^m8\cdot 2^{-2j}\ge 3/4 .
+\end{equation}
+Indeed on the retained children the previous lower bound holds, while each exception costs at most $2/K$ in the average. This also proves that the witnessing $\xi$ is the sign of the parent overlap. Thus the next step can use this same orientation in the error estimate.
+\pic{scales}{Three levels of the partition, with only a few children drawn. A vote at a shared boundary counts distance in grandchildren. A vote across a gap counts distance in children.}
+
+\subsection{Band scores}
+\phantomsection\label{def:band}For a pair of sites $x,y$ at distance $r$ put $W_{xy}=Y_{xy}/h_r$ in the Gaussian model and $W_{xy}=Y_{xy}/\tanh h_r$ in the binary model. Given $X$, its mean is $X_xX_y$. Its centered exponential moment at $\lambda$ is at most $\exp(\lambda^2 b^2/2)$ with $b\le1+r/(2\beta)$. In the Gaussian case take $b=1/h_r$. For a sign divided by $\tanh h_r$ the second derivative of the log moment generating function is the variance under exponential tilt, bounded by $\coth^2 h_r$. Integrate twice and use $\coth h\le1+1/h$, from $e^{2h}-1\ge2h$.
+
+A band consists of disjoint intervals $U,V$ of the same length $D\ge1024$, with cross distances at most $5D$. Each cross pair belongs to different children. For proposed site signs $g_x$ obtained from the child fits and multipliers, score it by
+\[
+ B(U,V;g)=D^{-2}\sum_{x\in U,y\in V} W_{xy}g_xg_y .
+\]
+Condition on the truth and all observations internal to individual children. For signs fixed at this stage the score mean is the product of the averages of $g_xX_x$ on $U$ and $V$. Since $b\le1+5D/(2\beta)\le4D/1024$, independence of the $D^2$ cross observations gives centered parameter $4/1024$ for the score. If each average is at least $1/2$ in each of $H$ bands with disjoint pair sets, exponential Markov applied to the negative sum and optimized over $\lambda$ gives
+\begin{equation}\label{eq:band}
+ \PP\left(\sum B\le0\ \middle\vert\ X,\text{child interiors}\right)
+ \le\exp\left(-\frac{H(1/4)^2}{2(4/1024)^2}\right)=e^{-2048H}.
+\end{equation}
+We apply this only with the true orientations $v_i$ of good children, fixed before the parent chooses any multipliers.
+
+\phantomsection\label{def:tests}Number units on each side of a gap outwards from 1. A scale $t$ uses units $t,\ldots,2t-1$ on each side. Figure~\ref{fig:bands} shows the numbering. A test passes if the sum over its dyadic scales is strictly positive. Use the following tests whenever both indicated windows fit. Write $P=2^{m-1}$.
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Test & Unit & Gap in units & Window per side & Range of $t$\\
+\midrule
+Adjacent & grandchild & 0 & $P^4$ & $32P^2$ to $P^4/2$\\
+Single hole & child & 1 & $M$ & $2^{\lceil m/2\rceil}$ to $M/2$\\
+Short gap & child & $1\le g\le2M$ & $M^2$ & $2M$ to $M^2/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\phantomsection\label{def:support}The support consists of the entire two windows, excluding the gap. The adjacent support is just two children. At the first merge their grandchildren are singletons. There are respectively $2m-7,\lfloor m/2\rfloor,m-1$ bands, each count at least $\lfloor m/2\rfloor$. In every row $2t-1$ fits the window, $g\le t$, and $D\ge1024$. The span is at most $4t+g$ units. Different powers of two use disjoint units within a test.
+
+On good adjacent children at most $4P^2$ grandchildren per side are exceptions, at most one eighth of any band on that side. Thus by \eqref{eq:loss} the oriented average is at least $(7/8)(3/4)-1/8=17/32$, and it is one for a good base child. In the two gap tests with good support every included child contributes at least $3/4$. Hence \eqref{eq:band} applies to each test with good support.
+\pic{bands}{A gap of two units and three dyadic bands. Equal colors on opposite sides indicate the two intervals whose entire Cartesian product enters a score. The diagram uses reduced scales.}
+
+\subsection{Choosing the multipliers}
+\phantomsection\label{def:holes}Try all sets $Q$ of at most one child and all sign assignments $u$ in fixed order. Take the first for which every test with support disjoint from $Q$ passes. If none exists use an arbitrary fixed assignment. This defines a measurable fit.
+
+\begin{lemma}\label{lem:holes}
+If at most one child is bad and every test supported on good children passes with their true orientations, the parent is good.
+\end{lemma}
+\begin{proof}
+The set of bad children $P_{\mathrm{bad}}$ and the orientations $v$ off it give an accepted choice. Delete $Q\cup P_{\mathrm{bad}}$ for any accepted $(Q,u)$. On each remaining run the ratios $u_iv_i$ are constant, since a change across a boundary would negate a strictly positive adjacent score. When the two windows of a gap test lie in surviving runs, unequal ratios would negate every cross term. Both choices pass that test, so the ratios agree.
+
+\phantomsection\label{def:runs}With no holes there is one run. With one hole, two runs of length at least $M$ agree by a single-hole test, and a shorter run may be discarded. With two holes as in Figure~\ref{fig:holes}, write $a,b,c$ for the successive run lengths, allowing zero. If $b\ge M$, join each flank of length at least $M$ to the middle by its own single-hole test. Discard the shorter flanks. If $b<M$, cover both holes by the gap of length $b+2\le M+1\le2M$. At least one flank has length at least $M^2$ since $a+b+c+2=M^4$. If both do, their ratios agree by the short-gap test. Discard the middle and any shorter flank. In all cases at most $2+2M+2M^2\le4M^2$ children including holes are lost. The common remaining ratio witnesses goodness.
+\end{proof}
+\pic{holes}{Comparison of two accepted explanations. The holes may be at different sites. The lower test covers both holes even for $b=M-1$, when the required gap has length $M+1$.}
+
+\begin{proposition}\label{prop:fit}
+For every $m\ge m_0$, the failure probability $p_m$ is at most $2^{-12m}$ and $\E|A|\ge1-\delta$ on a fitted interval of length $L_m$.
+\end{proposition}
+\begin{proof}
+Disjoint child histories, including their truths and internal noises, are independent. There are at most $K-1$ adjacent tests, $K$ single-hole tests and $2MK$ short-gap tests. Lemma~\ref{lem:holes}, conditional bound \eqref{eq:band} and the union bound give
+\[
+ p_m\le K^2p_{m-1}^2+K(2M+2)e^{-2048\lfloor m/2\rfloor}.
+\]
+No independence between tests is used. If $p_{m-1}\le(M/2)^{-12}$, the terms divided by $M^{-12}$ are at most $2^{24-4m}$ and $4\exp((17\log2-2048/3)m)$ respectively. Both are below $1/2$ for $m\ge21$. The base estimate starts the induction. On success use \eqref{eq:loss}, and on failure use $|A|\ge0$. Summing the geometric losses gives \eqref{eq:delta}.
+\end{proof}
+
+\subsection{Pairs and intervals of arbitrary length}
+By Lemma~\ref{lem:fit} and Proposition~\ref{prop:fit},
+$F_\infty(L_m)\ge F([1,L_m])\ge(1-\delta)^4$. The full limit exists, hence satisfies the same bound. Orient each fit for analysis to minimize its mistakes. The expected number is at most $\delta L_m/2$. A mistake affects at most two of the $L_m-r$ pairs at a fixed positive distance $r$. The common orientation cancels in pair products, so
+\[
+ 1-\frac{2\delta L_m}{L_m-r}
+ \le\frac1{L_m-r}\sum_{i=1}^{L_m-r}\E[s_iX_i s_{i+r}X_{i+r}]
+ \le\sqrt{\qf(r)} .
+\]
+The upper bound uses Lemmas~\ref{lem:gauge} and~\ref{lem:fit}. Let $m\to\infty$. Taking $m_0=\lfloor\beta/32\rfloor$ proves the limit as $\beta\to\infty$.
+
+\phantomsection\label{def:slides}For $L_j\le N<L_{j+1}$ take $R=\lfloor N/L_j\rfloor$ consecutive length-$L_j$ tiles from the left and put $M=2^{j+1}$. The chance of a bad tile or a failed adjacent test with good true orientations is at most
+\[
+ M^4\left((M/2)^{-12}+e^{-2048\lfloor(j+1)/2\rfloor}\right)=o(1).
+\]
+On the complementary event propagation by the signs of adjacent scores aligns all tiles. A zero score can be settled arbitrarily on failure. As in Figure~\ref{fig:slides}, slide the last tile right to the endpoint in at most two steps of length at most $L_j/2$, fitting each new tile on its own. Their extra failure probability is at most $2(M/2)^{-12}$ by a union bound. On success the truly oriented fits disagree on at most $\delta L_j<L_j/4$ sites of each overlap of length at least $L_j/2$, so maximizing agreement gives the correct relative sign. Keep the earliest estimate at each site. There are at most $(R+2)\delta L_j/2\le3\delta N/2$ mistakes up to a common sign. Lemma~\ref{lem:fit} yields the stated lower limit. Volume monotonicity gives this lower bound also for blocks inside larger free volumes, including a half-line limit.
+\pic{slides}{An incomplete final tile covered by two translates of the last complete tile. Only the disjoint tiles use the adjacent tests. Each translate is aligned on the overlap with its predecessor.}

@@ -1,0 +1,48 @@
+\section{Absence of order}\label{sec:absence}
+
+\phantomsection\label{def:perc}Replace an observation by a visible independent flag of probability $p_e$ and reveal $T_e$ exactly when the flag is present. Lemma~\ref{lem:edge} shows, on conditioning on all other data, that this can only increase the expected squared posterior mean of a target parity. Repeat on a finite graph. Given the revelations, each connected component has one uniform sign independent of the signs of the other components. Thus the final squared mean is the indicator of connection. Coupling the flags by uniform random variables and exhausting the line gives the comparison of~\cite[Theorem 3.6 in the preprint]{AB} in the form
+\begin{equation}\label{eq:perc}
+ \qf(r)\le\PP(0\leftrightarrow r),\qquad
+ \PP(e\text{ open})=1-\exp(-\lambda/|i-j|^\alpha),\quad \lambda=4\beta^2 ,
+\end{equation}
+where edges are independent and $\leftrightarrow$ denotes connection by an open path.
+
+\phantomsection\label{def:cluster}For $2\lambda\zeta(\alpha)<1$, the sum of probabilities of simple open paths with $k$ edges starting at zero is bounded by $(2\lambda\zeta(\alpha))^k$. Indeed distinct edges give products, and dropping the restrictions on the successive displacements in the sum of products gives this bound. The expected cluster size is finite. For $\alpha>2$, exactly $r$ edges of length $r$ cross a cut. Its probability of being empty is $\exp(-\lambda\zeta(\alpha-1))>0$. The iid rightward edge vectors give an ergodic shift, so empty cuts occur on both sides almost surely.
+
+\begin{lemma}\label{lem:criticalperc}
+In \eqref{eq:perc} with $\alpha=2$ and $\lambda\le1$ the origin has finite cluster almost surely.
+\end{lemma}
+\begin{proof}
+We give the needed case of~\cite[Theorem 1(ii), Section 2.4]{DGT}. At every scale we look for intervals where a crossing by short edges is necessary. Exposing potential long jumps first leaves independent tests on these intervals. In this range it suffices to require one additional open edge at the left endpoint of a possible bridge.
+
+\phantomsection\label{def:pcross}For an integer $k\ge1$ let $p(k)$ be the probability that no path of open edges of length at most $k$ joins a site left of $-3k$ to a site at or to the right of $3k$. The crossing event is local to $[-4k,4k]$. Indeed keep the segment from the last site left of $-3k$ before the first arrival at or beyond $3k$. Hence $p(k)>0$ by closing finitely many edges.
+
+\phantomsection\label{def:pexpose}Take an integer $C\ge40$. Inside $[-Ck,Ck]$ use the translates of $[-3k,3k)$ centered at multiples of $10k$ with $|x|\le Ck/2$. Their number is between $C/20$ and $C$. Call lengths at most $k$ short and lengths in $(k,Ck]$ long. Expose all long edges and then all short edges incident to endpoints of open long edges. Retain a center $x$ if
+\begin{enumerate}[label=(\roman*)]
+\item no open long edge touches $[x-5k,x+5k]$, and
+\item no open long edge from $u<x-3k$ to $v\ge x+3k$ has another open edge of length at most $Ck$ at $u$.
+\end{enumerate}
+The retained set is determined by this exposure. In its disjoint radius-$4k$ intervals all internal short edges remain independent with their original laws.
+
+If a simple path of steps at most $Ck$ crosses $[-3Ck,3Ck)$, it crosses each retained interval $[x-3k,x+3k)$ by short edges. To see this, stop at the first site at or beyond its right end and start the segment at the last preceding site strictly left of $x-3k$. If the segment has interior vertices, each edge touches the interval and (i) applies. A single jump over it would be long. Its left endpoint is strictly to the right of $-3Ck$, since the jump has length at most $Ck$ and lands at or beyond $x+3k$. The preceding path edge would then violate (ii), as in Figure~\ref{fig:bridge}.
+\pic{bridge}{The exposure in Lemma~\ref{lem:criticalperc}. A long jump across the central interval on a simple crossing path has a predecessor at its left endpoint. The larger window excludes long edges incident to the region used by a local crossing.}
+
+\phantomsection\label{def:pretain}Put $\gamma=1-\exp(-2\lambda\zeta(2))<1$. For each possible jumping edge the probability of its being open with an additional edge as in (ii) is at most $\gamma(1-e^{-\lambda/r^2})$ by independence and the isolation probability. Decreasing events in a finite independent family are positively correlated. For one coordinate this follows by multiplying the two differences of values, and conditioning on the last coordinate proves the assertion by induction, since the conditional averages remain decreasing. Apply this to the absence of all violations, one edge at a time. The probability of (i) is at least $e^{-22\lambda}$ since $2(10k+1)\sum_{r>k}r^{-2}\le22$. For (ii) use $1-\gamma(1-e^{-t})\ge e^{-\gamma t}$ by convexity and at most $r$ jumping edges at distance $r$. Each center is therefore retained with probability at least
+\[
+ e^{-22\lambda}\exp\left(-\gamma\lambda\sum_{k<r\le Ck}1/r\right)
+ \ge e^{-22\lambda}C^{-\gamma\lambda}.
+\]
+With $U$ retained centers, conditional independence gives
+\[
+ p(Ck)\ge\E[1-(1-p(k))^U]
+ \ge \frac{\E U}{C}(1-e^{-1})\min\{Cp(k),1\}.
+\]
+The second inequality uses concavity on $[0,C]$ and $1-e^{-t}\ge(1-e^{-1})\min(t,1)$. Since $\gamma\lambda<1$, choose $C$ so large that
+$(1-e^{-1})e^{-22\lambda}C^{1-\gamma\lambda}/20\ge1$ and $p(1)\ge1/C$. Iteration gives $p(C^j)\ge1/C$.
+
+At such a scale $k$, forbid crossings at centers $\pm6k$ by short edges and close every edge longer than $k$ touching $[-9k,9k]$. The two short tests involve disjoint edge sets. The last event is independent of both and has probability at least $e^{-38\lambda}$ by the same tail sum. With probability at least $C^{-2}e^{-38\lambda}$ no vertex of $[-3k,3k)$ connects outside $[-9k,9k]$. Indeed a path stopped upon first exit must use short steps and hence cross one of the two test intervals. If the origin had positive probability of belonging to an infinite cluster, ergodicity would give a positive density of such vertices almost surely, contradicting this uniform bound as $j\to\infty$. Hence the origin has finite cluster almost surely.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:phase}]
+In each absence regime, including Lemma~\ref{lem:criticalperc}, the probability that the origin's cluster reaches distance at least $r$ tends to zero. Equation~\eqref{eq:perc} therefore gives $\qf(r)\to0$. In the triangular average the weight of any fixed finite range tends to zero, hence $f=0$. Section~\ref{sec:blocks} gives the positive regime and Lemmas~\ref{lem:gauge} and~\ref{lem:fit} give existence and monotonicity. These imply the claims about the infimum.
+\end{proof}

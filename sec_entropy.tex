@@ -1,0 +1,47 @@
+\section{An integrated comparison at exponent two}\label{sec:entropy}
+
+There is a second way to pass from \eqref{eq:jump} to the jump on the open ordered interval. It gives equality of the pair information for almost every $\beta$ by controlling an entropy difference. Section~\ref{sec:boundary} gives the pointwise assertion needed at $\beta_c$.
+
+\phantomsection\label{def:entro}Take $\alpha=2$, $I=[1,n]$ and a finite collar $J\supset I$. Let $H_{\mathrm f}$ be the conditional entropy of $X_I$ given internal observations, and $H_{\mathrm w}$ its entropy given also $X_{J\setminus I}$ and the crossing observations within $J$. Write $G=H_{\mathrm f}-H_{\mathrm w}$ and $Q_{\mathrm f}(e),Q_{\mathrm w}(e)$ for the pair information $Q(T_e,\cdot)$ with these two sets of data. For $0\le\beta\le B$,
+\begin{equation}\label{eq:ent}
+ 0\le G\le4B^2\sum_{i\in I,j\notin I}|i-j|^{-2}
+ \le8B^2(\log n+2).
+\end{equation}
+Indeed the exterior signs alone are independent of the internal experiment. Given the preceding data, each crossing observation contributes at most $h_e^2$ nats. Compare its two input laws to a common reference as in Proposition~\ref{prop:cost}. A standard normal gives divergence $h_e^2/2$ and a fair sign gives $h_e\tanh h_e-\log\cosh h_e$. The last sum follows by counting the two ends and using $\sum_{r>n}r^{-2}\le1/n$.
+
+\begin{proposition}\label{prop:entropy}
+For fixed $r\ge1$ and $0<b<B<\infty$ there is $c=c(r,b,B)>0$ such that
+\[
+ c\int_b^B\sum_{i=1}^{n-r}
+ (Q_{\mathrm w}(\{i,i+r\})-Q_{\mathrm f}(\{i,i+r\}))\,d\beta
+ \le O_B(1+\log n)
+\]
+uniformly in the collar.
+\end{proposition}
+\begin{proof}
+Separate one output last by the entropy chain rule. Its contribution to the derivative of negative conditional entropy is the derivative of its information about $T_e$ with all other strengths fixed, because the input is determined by the interior and the known exterior. Put $h=2\beta/r$ for a length-$r$ bond.
+
+\phantomsection\label{def:scalar}The scalar Gaussian derivative formula of Guo, Shamai and Verd\'u~\cite{GSV} follows here directly. Conditional on the other data let $T$ have the remaining input distribution, let $Z$ be independent standard normal, $Y=hT+Z$, and set $l_h(y)=\E_T e^{hyT}$, with expectation over a fresh input of that distribution. Information equals $h^2-\E\log l_h(Y)$ by the density ratio. With $m(y)=\E(T\mid Y=y)$ its derivative in $h$ is
+\[
+ 2h-\E[Y m(Y)+hT m(Y)]=h(1-\E m(Y)^2),
+\]
+since $\E[Y m(Y)]=\E[YT]=h$. Derivatives are dominated on bounded strength intervals by a constant times $1+|Z|$. After averaging, the contribution in $\beta$ is $(4\beta/r^2)(1-Q)$ with the edge present.
+
+\phantomsection\label{def:binaryrate}For a binary edge let $u=\tanh h$, $u'=du/d\beta$ and $x$ be its deleted parity mean. Differentiating $\mathfrak h((1+ux)/2)-\mathfrak h((1+u)/2)$ gives the averaged contribution
+$u'(\atanh u-\E[x\atanh(ux)])$.
+Both contributions are nonnegative and at most $4\beta/r^2$ since $u'\le2/r$ and $\atanh u=h$. These partial derivatives are continuous by the finite posterior formulas and bounded convergence with common Gaussian noises, summing over the finitely many sign outputs in the binary case. Thus they sum to the full derivative.
+
+For internal edges the free contribution minus the wired one is $(4\beta/r^2)(Q_{\mathrm w}-Q_{\mathrm f})$ in the Gaussian case. In the binary case the curvature argument of Lemma~\ref{lem:response} bounds the difference below by $u'u\E(x_{\mathrm w}-x_{\mathrm f})^2$. By \eqref{eq:restore} this is at least $(2u'u/B_u)(Q_{\mathrm w}-Q_{\mathrm f})$. At fixed $r$ the coefficients have positive minima on $[b,B]$. At every length the differences are nonnegative.
+
+\leavevmode\phantomsection\label{def:entropyder}The derivative $G'$ equals the sum of wired crossing contributions minus the sum of internal differences. Keeping the internal terms at length $r$ and integrating bounds the left side by $G(b)-G(B)$ plus the integrated crossing contributions. Equation~\eqref{eq:ent} and the bound $4\beta/r^2$ summed over crossing pairs give the result.
+\end{proof}
+
+First exhaust $J$ for fixed $n$ by bounded martingale convergence and dominated convergence in the integral. Each limiting difference is at least $\qw(r)-\qf(r)$. Divide the bound of Proposition~\ref{prop:entropy} by $n-r$ and let $n\to\infty$. Exhausting $(0,\infty)$ by countably many compact intervals and taking all integer distances gives simultaneous equality almost everywhere.
+
+\phantomsection\label{def:copy}For fixed $n$ and $\mathcal D=\mathcal D_{[-L,L]}$ with $L\ge n$, take a conditionally independent copy $X'$ given $\mathcal D$. Then
+\[
+ n^{-2}\sum_{i,j=1}^n Q(X_iX_j,\mathcal D)
+ =\E\left(\frac1n\sum_{i=1}^n X_iX'_i\right)^2
+ \ge\left(\frac1n\sum_{i=1}^n Q(X_i,\mathcal D)\right)^2 .
+\]
+Let $L\to\infty$ and then $n\to\infty$. At the simultaneous equality points we obtain $f\ge z^2$. The opposite inequality follows at every parameter from $\qf\le\qw$ and \eqref{eq:balls}. Thus \eqref{eq:jump} bounds $f$ from below at almost every $\beta>\beta_c$. Approaching any $\beta>\beta_c$ from below through equality points and using monotonicity gives $8\beta^2 f\ge1$ throughout the open interval. \phantomsection\label{def:rightlimit}Right continuity of $z$ and monotonicity of $f$ also give $f(\beta+)=z(\beta)^2$ by approaching from above through equality points. Here $f(\beta+)$ denotes the right limit. Its identification alone leaves $f(\beta_c)$ undetermined.

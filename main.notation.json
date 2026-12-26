@@ -1,0 +1,711 @@
+{
+ "labels": {
+  "def:atoms": [
+   "7.3",
+   "19",
+   "section*.60"
+  ],
+  "def:balls": [
+   "5.3",
+   "13",
+   "section*.41"
+  ],
+  "def:band": [
+   "3.2",
+   "6",
+   "section*.23"
+  ],
+  "def:binaryentropy": [
+   "6.1",
+   "15",
+   "section*.47"
+  ],
+  "def:binaryrate": [
+   "8",
+   "20",
+   "section*.63"
+  ],
+  "def:bits": [
+   "6.1",
+   "15",
+   "section*.46"
+  ],
+  "def:bondchange": [
+   "7.1",
+   "18",
+   "section*.55"
+  ],
+  "def:boundary": [
+   "1.1",
+   "2",
+   "section*.3"
+  ],
+  "def:clean": [
+   "6.3",
+   "16",
+   "section*.50"
+  ],
+  "def:cluster": [
+   "4",
+   "9",
+   "section*.30"
+  ],
+  "def:conventions": [
+   "1.1",
+   "2",
+   "section*.6"
+  ],
+  "def:copy": [
+   "8",
+   "21",
+   "section*.65"
+  ],
+  "def:crossing": [
+   "6.3",
+   "17",
+   "section*.53"
+  ],
+  "def:curve": [
+   "6.2",
+   "16",
+   "section*.49"
+  ],
+  "def:cuts": [
+   "6.1",
+   "14",
+   "section*.43"
+  ],
+  "def:degrade": [
+   "2",
+   "4",
+   "section*.14"
+  ],
+  "def:deleted": [
+   "5.1",
+   "12",
+   "section*.36"
+  ],
+  "def:disintegrate": [
+   "7.3",
+   "19",
+   "section*.58"
+  ],
+  "def:entro": [
+   "8",
+   "20",
+   "section*.61"
+  ],
+  "def:entropyder": [
+   "8",
+   "21",
+   "section*.64"
+  ],
+  "def:even": [
+   "1.2",
+   "3",
+   "section*.8"
+  ],
+  "def:fields": [
+   "2",
+   "4",
+   "section*.10"
+  ],
+  "def:finitepair": [
+   "2",
+   "4",
+   "section*.16"
+  ],
+  "def:fit": [
+   "6",
+   "4",
+   "section*.15"
+  ],
+  "def:flags": [
+   "6.2",
+   "15",
+   "section*.48"
+  ],
+  "def:freepost": [
+   "2",
+   "4",
+   "section*.13"
+  ],
+  "def:gauge": [
+   "2",
+   "4",
+   "section*.11"
+  ],
+  "def:good": [
+   "3.1",
+   "6",
+   "section*.22"
+  ],
+  "def:gram": [
+   "2",
+   "5",
+   "section*.17"
+  ],
+  "def:holes": [
+   "3.3",
+   "7",
+   "section*.26"
+  ],
+  "def:info": [
+   "6",
+   "14",
+   "section*.42"
+  ],
+  "def:joint": [
+   "7.2",
+   "19",
+   "section*.56"
+  ],
+  "def:law": [
+   "1.1",
+   "1",
+   "section*.2"
+  ],
+  "def:localmeans": [
+   "6.3",
+   "17",
+   "section*.54"
+  ],
+  "def:masked": [
+   "6.3",
+   "17",
+   "section*.52"
+  ],
+  "def:model": [
+   "1.1",
+   "1",
+   "section*.1"
+  ],
+  "def:monomial": [
+   "2",
+   "4",
+   "section*.12"
+  ],
+  "def:order": [
+   "1.1",
+   "2",
+   "section*.4"
+  ],
+  "def:pcross": [
+   "4",
+   "10",
+   "section*.31"
+  ],
+  "def:perc": [
+   "4",
+   "9",
+   "section*.29"
+  ],
+  "def:pexpose": [
+   "4",
+   "10",
+   "section*.32"
+  ],
+  "def:pinmean": [
+   "6.1",
+   "15",
+   "section*.44"
+  ],
+  "def:plant": [
+   "2",
+   "4",
+   "section*.9"
+  ],
+  "def:predictor": [
+   "5.3",
+   "13",
+   "section*.40"
+  ],
+  "def:pretain": [
+   "4",
+   "10",
+   "section*.33"
+  ],
+  "def:projection": [
+   "7.3",
+   "19",
+   "section*.59"
+  ],
+  "def:reference": [
+   "6.3",
+   "17",
+   "section*.51"
+  ],
+  "def:reliability": [
+   "7",
+   "5",
+   "section*.18"
+  ],
+  "def:replicas": [
+   "7.2",
+   "19",
+   "section*.57"
+  ],
+  "def:response": [
+   "5.1",
+   "11",
+   "section*.35"
+  ],
+  "def:rightlimit": [
+   "8",
+   "21",
+   "section*.66"
+  ],
+  "def:runs": [
+   "3.3",
+   "8",
+   "section*.27"
+  ],
+  "def:scalar": [
+   "8",
+   "20",
+   "section*.62"
+  ],
+  "def:scales": [
+   "3.1",
+   "6",
+   "section*.21"
+  ],
+  "def:score": [
+   "5.2",
+   "12",
+   "section*.37"
+  ],
+  "def:shift": [
+   "5.2",
+   "12",
+   "section*.38"
+  ],
+  "def:slides": [
+   "3.4",
+   "9",
+   "section*.28"
+  ],
+  "def:stat": [
+   "6.1",
+   "15",
+   "section*.45"
+  ],
+  "def:state": [
+   "1.2",
+   "3",
+   "section*.7"
+  ],
+  "def:support": [
+   "3.2",
+   "7",
+   "section*.25"
+  ],
+  "def:surface": [
+   "5.1",
+   "11",
+   "section*.34"
+  ],
+  "def:tests": [
+   "3.2",
+   "7",
+   "section*.24"
+  ],
+  "def:tilt": [
+   "5.2",
+   "12",
+   "section*.39"
+  ],
+  "def:triangle": [
+   "2",
+   "5",
+   "section*.20"
+  ],
+  "def:update": [
+   "2",
+   "5",
+   "section*.19"
+  ],
+  "def:z": [
+   "1.1",
+   "2",
+   "section*.5"
+  ],
+  "eq:band": [
+   "6",
+   "7",
+   "equation.6"
+  ],
+  "eq:eta": [
+   "14",
+   "16",
+   "equation.14"
+  ],
+  "eq:restore": [
+   "10",
+   "12",
+   "equation.10"
+  ],
+  "lem:response": [
+   "11",
+   "11",
+   "theorem.11"
+  ],
+  "prop:cost": [
+   "14",
+   "16",
+   "theorem.14"
+  ],
+  "prop:entropy": [
+   "16",
+   "20",
+   "theorem.16"
+  ],
+  "prop:fit": [
+   "9",
+   "8",
+   "theorem.9"
+  ],
+  "sec:absence": [
+   "4",
+   "9",
+   "section.4"
+  ],
+  "sec:blocks": [
+   "3",
+   "6",
+   "section.3"
+  ],
+  "sec:boundary": [
+   "5",
+   "11",
+   "section.5"
+  ],
+  "sec:entropy": [
+   "8",
+   "20",
+   "section.8"
+  ],
+  "sec:intro": [
+   "1",
+   "1",
+   "section.1"
+  ],
+  "sec:posterior": [
+   "2",
+   "4",
+   "section.2"
+  ],
+  "sec:tail": [
+   "7",
+   "18",
+   "section.7"
+  ],
+  "sec:walls": [
+   "6",
+   "14",
+   "section.6"
+  ],
+  "th:phase": [
+   "1",
+   "2",
+   "theorem.1"
+  ],
+  "th:tail": [
+   "4",
+   "3",
+   "theorem.4"
+  ]
+ },
+ "pdf": "6915eaefc4b9c8b2bfe5c74986d6e0f67fbf1967228090ca057ec8d42528c652",
+ "review": {
+  "items": {
+   "64:\\coth@sec:blocks": {
+    "reason": "The hyperbolic cotangent is the standard function, not paper notation.",
+    "row": 0
+   },
+   "70:A_e^2": {
+    "reason": "The square of the quantity A_e listed in this row.",
+    "row": 45
+   },
+   "70:B^2": {
+    "reason": "A power of the quantity listed in this row.",
+    "row": 123
+   },
+   "70:F_a''": {
+    "reason": "The second derivative of the function in this row.",
+    "row": 84
+   },
+   "70:L^2": {
+    "reason": "The usual space of square integrable random variables, a standard name.",
+    "row": 96
+   },
+   "70:L_j": {
+    "reason": "The quantity of this row taken at a particular index.",
+    "row": 49
+   },
+   "70:M^2": {
+    "reason": "A power of the quantity listed in this row.",
+    "row": 48
+   },
+   "70:M^4": {
+    "reason": "A power of the quantity listed in this row.",
+    "row": 48
+   },
+   "70:M^{-12}": {
+    "reason": "A power of the quantity listed in this row.",
+    "row": 48
+   },
+   "70:M_0^2": {
+    "reason": "A power of the quantity listed in this row.",
+    "row": 88
+   },
+   "70:M_i^2": {
+    "reason": "A power of the quantity listed in this row.",
+    "row": 88
+   },
+   "70:M_r^2": {
+    "reason": "A power of the quantity listed in this row.",
+    "row": 88
+   },
+   "70:O_\\beta": {
+    "reason": "The order symbol of this row, constant depending on beta.",
+    "row": 18
+   },
+   "70:P^2": {
+    "reason": "A power of the quantity listed in this row.",
+    "row": 58
+   },
+   "70:P^4": {
+    "reason": "A power of the quantity listed in this row.",
+    "row": 58
+   },
+   "70:U_0": {
+    "reason": "The quantity of this row taken at a particular index.",
+    "row": 88
+   },
+   "70:U_r": {
+    "reason": "The quantity of this row taken at a particular index.",
+    "row": 88
+   },
+   "70:V^2": {
+    "reason": "A power of the quantity listed in this row.",
+    "row": 95
+   },
+   "70:X'_i": {
+    "reason": "The quantity of this row taken at a particular index.",
+    "row": 95
+   },
+   "70:X_j": {
+    "reason": "A planted sign as in this row, at site j.",
+    "row": 30
+   },
+   "70:X_x": {
+    "reason": "The quantity of this row taken at a particular index.",
+    "row": 30
+   },
+   "70:Y_F": {
+    "reason": "The observations attached to the set F of this row.",
+    "row": 94
+   },
+   "70:Y_{xy}": {
+    "reason": "The quantity of this row taken at a particular index.",
+    "row": 31
+   },
+   "70:Z_j": {
+    "reason": "The quantity of this row taken at a particular index.",
+    "row": 111
+   },
+   "70:\\atanh": {
+    "reason": "The inverse hyperbolic tangent is a standard function.",
+    "row": 0
+   },
+   "70:\\beta^2": {
+    "reason": "The square of the inverse temperature listed in this row.",
+    "row": 4
+   },
+   "70:\\beta_c^2": {
+    "reason": "The square of the critical inverse temperature in this row.",
+    "row": 23
+   },
+   "70:\\mathcalD_{[-L,L]}": {
+    "reason": "The conditioning field of this row for the interval from -L to L.",
+    "row": 34
+   },
+   "70:\\mathrmw": {
+    "reason": "The upright subscript w marks the plus boundary quantities.",
+    "row": 14
+   },
+   "70:\\sigma": {
+    "reason": "The whole configuration of the Ising spins of this row.",
+    "row": 3
+   },
+   "70:\\sigma_0": {
+    "reason": "The Ising spin of this row at the origin site.",
+    "row": 3
+   },
+   "70:\\sigma_j": {
+    "reason": "An Ising spin as in this row, at site j.",
+    "row": 3
+   },
+   "70:a^2": {
+    "reason": "The square of the number a listed in this row.",
+    "row": 80
+   },
+   "70:e^{-1}": {
+    "reason": "The base of natural logarithms, a standard constant.",
+    "row": 0
+   },
+   "70:e^{-22\\lambda}": {
+    "reason": "An exponential of the number lambda of this row.",
+    "row": 54
+   },
+   "70:e^{-38\\lambda}": {
+    "reason": "An exponential of the number lambda of this row.",
+    "row": 54
+   },
+   "70:e^{-h^2/2}": {
+    "reason": "An exponential of the square of the number h of this row.",
+    "row": 80
+   },
+   "70:e^{-h^2}": {
+    "reason": "An exponential of the square of the number h of this row.",
+    "row": 80
+   },
+   "70:e^{-t}": {
+    "reason": "A real variable used only inside this inequality.",
+    "row": 0
+   },
+   "70:h^2": {
+    "reason": "The square of the number h listed in this row.",
+    "row": 80
+   },
+   "70:h_e^2": {
+    "reason": "The square of the bond strength listed in this row.",
+    "row": 7
+   },
+   "70:h_r^2": {
+    "reason": "A power of the quantity listed in this row.",
+    "row": 7
+   },
+   "70:n^{-2}": {
+    "reason": "A power of the interval length n of this row.",
+    "row": 19
+   },
+   "70:n^{2-\\alpha}": {
+    "reason": "A power of the interval length n of this row.",
+    "row": 19
+   },
+   "70:p_{13}": {
+    "reason": "The quantity of this row taken at a particular index.",
+    "row": 47
+   },
+   "70:r^2": {
+    "reason": "A power of the quantity listed in this row.",
+    "row": 2
+   },
+   "70:r^{-2}": {
+    "reason": "A power of the distance r listed in this row.",
+    "row": 2
+   },
+   "70:r^{-\\alpha/2}": {
+    "reason": "The decay factor inside the bond strength of this row.",
+    "row": 7
+   },
+   "70:r^{-\\alpha}": {
+    "reason": "A power of the distance r listed in this row.",
+    "row": 2
+   },
+   "70:s_j": {
+    "reason": "The sign s of this row taken at site j.",
+    "row": 42
+   },
+   "70:t^2": {
+    "reason": "A real variable used only inside this inequality.",
+    "row": 0
+   },
+   "70:target-row-11@def:order": {
+    "reason": "The variance symbol is used where the bond moments are first bounded.",
+    "row": 11
+   },
+   "70:target-row-18@def:conventions": {
+    "reason": "Logarithm and order notation are fixed by the conventions paragraph here.",
+    "row": 18
+   },
+   "70:target-row-19@def:order": {
+    "reason": "The limit of intervals is written in the displayed definitions here.",
+    "row": 19
+   },
+   "70:target-row-22@th:phase": {
+    "reason": "The theorem chooses m_0 and then defines delta in its second part.",
+    "row": 22
+   },
+   "70:target-row-23@th:phase": {
+    "reason": "The critical inverse temperature is named in the statement of this theorem.",
+    "row": 23
+   },
+   "70:target-row-27@th:tail": {
+    "reason": "The second replica sigma prime enters the displayed overlap in the theorem.",
+    "row": 27
+   },
+   "70:target-row-3@def:model": {
+    "reason": "The sign value s appears where the binary law of the bonds is written.",
+    "row": 3
+   },
+   "70:target-row-55@def:band": {
+    "reason": "The intervals U and V of a band are chosen two paragraphs below.",
+    "row": 55
+   },
+   "70:target-row-56@def:band": {
+    "reason": "The site signs g and the score B are set just below.",
+    "row": 56
+   },
+   "70:target-row-5@def:model": {
+    "reason": "The couplings J_e are given their laws in the lines right after.",
+    "row": 5
+   },
+   "70:target-row-63@def:holes": {
+    "reason": "The bad probability is bounded in the lemma on holes that follows.",
+    "row": 63
+   },
+   "70:target-row-6@def:law": {
+    "reason": "The normal law and the binary sign are written in the displayed laws.",
+    "row": 6
+   },
+   "70:target-row-72@def:pexpose": {
+    "reason": "The endpoints u and v appear in the conditions of the exposure rule.",
+    "row": 72
+   },
+   "70:target-row-82@lem:response": {
+    "reason": "The constant appears in the displayed bound of the response lemma.",
+    "row": 82
+   },
+   "70:target-row-84@eq:restore": {
+    "reason": "The constant B_a is defined in the sentence following the display.",
+    "row": 84
+   },
+   "70:x^2": {
+    "reason": "The square of the variable x listed in this row.",
+    "row": 46
+   },
+   "70:x_i": {
+    "reason": "A possible value of the sign at site i, as in this row.",
+    "row": 36
+   },
+   "70:x_j": {
+    "reason": "A possible value of the sign at site j, as in this row.",
+    "row": 36
+   },
+   "70:z^2": {
+    "reason": "The square of the limit z listed in this row.",
+    "row": 17
+   },
+   "70:z_L^2": {
+    "reason": "A power of the quantity listed in this row.",
+    "row": 17
+   }
+  },
+  "source": "3ba6b33c8b3e92d79d9eb036e3fdaddeb48fc8b98b9253748fedd025822b9c33"
+ },
+ "source": "3ba6b33c8b3e92d79d9eb036e3fdaddeb48fc8b98b9253748fedd025822b9c33",
+ "version": "1.0"
+}

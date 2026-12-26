@@ -1,0 +1,82 @@
+\section{Pair correlations and the exterior}\label{sec:boundary}
+
+We compare boundary costs with fluctuations of the disorder, a principle used by Aizenman and Wehr~\cite{AW}. Here we average over the crossing bonds before varying any internal bond. Throughout the comparison take $\alpha\ge3/2$, $r\ge1$, $\beta>0$ and $I=[1,n]$ with $n>r$. At $\beta=0$ the off-diagonal correlations vanish, and the diagonal always equals one.
+
+\subsection{Surface estimate and local response}
+\phantomsection\label{def:surface}Let $Z_+,Z_{\mathrm f}$ denote the two partition functions, omitting exterior-only energies. With $\E_{\mathrm{out}}$ the average over crossing couplings alone set
+$D_n=\E_{\mathrm{out}}\log(Z_+/Z_{\mathrm f})$. Uniformly in the internal disorder,
+\begin{equation}\label{eq:surface}
+ -\sum_{\mathrm{cross}} h_e^2\le D_n\le\tfrac32\sum_{\mathrm{cross}} h_e^2,\qquad
+ \sum_{\mathrm{cross}} h_e^2=8\beta^2\sum_{d\ge1}\min(d,n)d^{-\alpha}.
+\end{equation}
+Indeed the ratio is the free expectation of the exponential of the crossing field. Apply Jensen inside the logarithm for the lower bound and use $|\E K_e|\le h_e^2$. For the upper bound move the disorder expectation inside the logarithm. For spin $s=\pm1$ the Gaussian factor is $e^{(s+1/2)h_e^2}$ and the binary factor is $\cosh((1+s)h_e)/\cosh h_e\le e^{3h_e^2/2}$ by integrating $\tanh t\le t$ from $h_e$ to $2h_e$ for the larger value. The estimates pass from collars to the line since the log partition function is one-Lipschitz in each site field. Counting crossing edges as in Figure~\ref{fig:surface} gives the equality. Splitting at $n$ yields $O_\beta(\sqrt n)$ at $3/2$, $O_{\beta,\alpha}(n^{2-\alpha})$ for $3/2<\alpha<2$, $O_\beta(\log(n+1))$ at two and a bounded sum above two.
+\pic{surface}{Crossing pairs for a finite interval. At each distance $d$ the sites that can send an edge out through a given end number $\min(d,n)$. The two ends count distinct edges even when these sets of sites overlap.}
+
+\phantomsection\label{def:response}For $e=\{i,i+r\}$ let $M_{\mathrm w}(e),M_{\mathrm f}(e)$ denote the thermal pair means in $I$ with plus and free conditions. A superscript minus deletes this bond. Write $h=h_r$, $a=\tanh h$ and $\Delta=\qw(r)-\qf(r)\ge0$.
+\begin{lemma}\label{lem:response}
+Let $R_{n,i}$ be $\partial D_n/\partial G_e$ for Gaussian disorder or the value of $D_n$ at $S_e=1$ minus its value at $S_e=-1$ for binary disorder. Then
+\begin{equation}\label{eq:response}
+ R_{n,i}=
+ \begin{cases}
+ h\E_{\mathrm{out}}(M_{\mathrm w}(e)-M_{\mathrm f}(e)),\\
+ 2\E_{\mathrm{out}}\bigl[\atanh(aM_{\mathrm w}^-(e))-\atanh(aM_{\mathrm f}^-(e))\bigr],
+ \end{cases}
+\end{equation}
+in the same order. There is a constant $c_{r,\beta}>0$ independent of $n,i$ such that $\E R_{n,i}\ge c_{r,\beta}\Delta$.
+\end{lemma}
+\begin{proof}
+The Gaussian derivative of the log ratio is bounded by $2h$, justifying differentiation through the expectation. Lemma~\ref{lem:gauge} and nesting give the bound with $c_{r,\beta}=h$. Inserting the sign bond multiplies the deleted partition function by $\cosh h(1\pm aM^-)$, giving the second formula and $|R_{n,i}|\le4h$.
+
+\phantomsection\label{def:deleted}Let $x_{\mathrm f},x_{\mathrm w}$ be the two posterior means of $T_e$ with its observation deleted. Conditioning $x_{\mathrm w}$ on the smaller data gives $x_{\mathrm f}$. Since $M^-=T_ex$,
+$\E\atanh(aM^-)=\E[x\atanh(ax)]$. The second derivative of $x\atanh(ax)$ is $2a/(1-a^2x^2)^2\ge2a$. Taylor's inequality and the zero conditional mean of $x_{\mathrm w}-x_{\mathrm f}$ give $\E R_{n,i}\ge2a\E(x_{\mathrm w}-x_{\mathrm f})^2$.
+
+With the edge restored the two possible posterior values are $(x\pm a)/(1\pm ax)$ with probabilities $(1\pm ax)/2$. Their mean square and its curvature are
+\begin{equation}\label{eq:restore}
+ F_a(x)=1-\frac{(1-a^2)(1-x^2)}{1-a^2x^2},\qquad
+ F_a''(x)=\frac{2(1-a^2)^2(1+3a^2x^2)}{(1-a^2x^2)^3}.
+\end{equation}
+Thus $B_a=\max_{[-1,1]}F_a''$ is finite and positive since $0<a<1$. Applying Taylor's upper bound gives
+$\Delta\le\E[F_a(x_{\mathrm w})-F_a(x_{\mathrm f})]\le(B_a/2)\E(x_{\mathrm w}-x_{\mathrm f})^2$
+by nesting. Take $c_{r,\beta}=4a/B_a$.
+\end{proof}
+
+\subsection{Vanishing of the gap}
+\phantomsection\label{def:score}Set $m=n-r$ and $p=(1+a)/2$. In the Gaussian case integration by parts in each coordinate gives
+$\sum_{i=1}^m\E R_{n,i}=\E[D_n\sum_{i=1}^m G_{\{i,i+r\}}]$.
+For binary disorder replace $G_e$ in this sum by
+$(\mathbf1_{\{S_e=1\}}-p)/(p(1-p))$, as is seen by conditioning on the other coordinates. Independence even for bonds sharing sites gives a centered sum of $L^2$ norm $O_{r,\beta}(\sqrt m)$. For $\alpha>3/2$, \eqref{eq:surface} is $o(\sqrt n)$, so Cauchy--Schwarz bounds the total response by $o(n)$. Lemma~\ref{lem:response} forces $\Delta=0$.
+
+\phantomsection\label{def:shift}At $\alpha=3/2$ put $A_n=m^{-1}\sum_{i=1}^mR_{n,i}$. We claim $A_n\to d$ in $L^2$ for a deterministic $d$. First omit $\E_{\mathrm{out}}$ from \eqref{eq:response}, using one full-line disorder sample. With or without the fixed bond deleted, the two pair means converge in $L^2$ to translates of functions of this disorder by the martingale argument of Lemma~\ref{lem:gauge}. The convergence is uniform over intervals containing $[i-k,i+r+k]$ as $k\to\infty$. Indeed after multiplication by $T_e$ the squared errors are differences of squared projection norms, limiting minus current for free data and current minus limiting for wired data. Nesting bounds each by the error on the indicated interval. Deleting the observation throughout preserves both nestings.
+
+The function $\atanh(ax)$ is Lipschitz on $[-1,1]$. By the triangle inequality, the difference in $L^2$ between the empirical average before exterior averaging and the average of the limiting responses tends to zero. For fixed $k$, at most $2k$ bounded terms lack the buffer, and then we let $k$ increase. The mean ergodic theorem for the iid rightward bond vectors gives a constant limit $d$ for the translated limiting responses. Conditioning on the internal bonds contracts the distance to $d$ and restores $A_n$.
+
+\phantomsection\label{def:tilt}For $0\le t\le T_0$ change the law of the $m$ selected internal variables to Gaussian mean $t/\sqrt m$ with unit variance, or plus probability $p+t/\sqrt m$, keeping all functions of the variables fixed. Take $m$ large enough for the probabilities to be interior. Write $\E_t$ for this expectation. The likelihood ratio has second moment
+\[
+ e^{t^2}\quad\text{or}\quad
+ \left(1+\frac{t^2}{mp(1-p)}\right)^m\le e^{t^2/(p(1-p))},
+\]
+by multiplying the one-coordinate second moments. Thus $\E_t A_n\to d$ uniformly on each fixed interval by Cauchy--Schwarz. Differentiate by translating the Gaussian variables, using the bounded partial derivatives, or by differentiating the Bernoulli product. In the latter case each coordinate difference omits its own variable, so its average over the other variables is exactly $\E_t R_{n,i}$. In both cases
+\[
+ \frac{\E_{T_0}D_n-\E_0D_n}{\sqrt m}
+ =\int_0^{T_0}\E_t A_n\,dt\to T_0d .
+\]
+The left side is bounded in absolute value by a constant times $\sqrt{n/m}$ independently of $T_0$ by \eqref{eq:surface}. Taking $n\to\infty$ first and then allowing arbitrary $T_0$ gives $d=0$. Lemma~\ref{lem:response} under the original law gives $\Delta=0$. The shifted laws were used only to integrate the response.
+
+\subsection{The limit at large distance}
+For the lower bound we use a product of single-site predictors. For the upper bound we supply enough exterior information to separate the two sites except for a finite family of weak bonds.
+\begin{proof}[Completion of the proof of Theorem~\ref{th:pair}]
+\phantomsection\label{def:predictor}For any $\alpha>1$ write $M_i=\E(X_i\mid\mathcal D_\infty)$ and $U_i=X_iM_i$. Then $\E U_i=\E M_i^2=z$. The variables $U_i$ are translates of a function of the gauged disorder by the plus limit in Lemma~\ref{lem:gauge}. This shift is mixing, since approximation in $L^2$ by functions of finitely many rightward vectors reduces the assertion to independence of disjoint translates. It follows that $\E U_0U_r\to z^2$ and $\E M_0^2M_r^2\to z^2$, the latter by $M_i^2=U_i^2$. Comparing the squared prediction error of $M_0M_r$ with that of the conditional mean gives
+\[
+ \qw(r)\ge 2\E U_0U_r-\E M_0^2M_r^2.
+\]
+This lower bound includes $z=0$.
+
+\phantomsection\label{def:balls}For $r>2L$ reveal all spins outside the two balls $[i-L,i+L]$, $i=0,r$. This increases information. Temporarily omit the edges between balls as in Figure~\ref{fig:balls}. Given the revealed spins, the remaining experiments on the balls are independent. Multiplying each output incident to a revealed neighbor by that neighbor's sign removes dependence on its value. The mean square of each central posterior mean is at most $z_L$ by adding the omitted exterior information for that ball. The posterior parity mean factors, so the mean square for the pair is at most $z_L^2$. Restore the missing edges one at a time using Lemma~\ref{lem:edge}. Thus
+\begin{equation}\label{eq:balls}
+ \qw(r)\le z_L^2+\frac{4\beta^2(2L+1)^2}{(r-2L)^\alpha}.
+\end{equation}
+Take $r\to\infty$ and then $L\to\infty$. For $\alpha\ge3/2$ the pair equality just proved gives the free limit, and triangular averaging yields $f=z^2$.
+\pic{balls}{The two balls in \eqref{eq:balls}. Exterior signs are known. Omitting the dashed interactions separates the two conditional distributions, even if two sites have a common exterior neighbor.}
+
+Finite free quantities and finite-collar wired quantities are continuous in $\beta$ by the finite posterior formulas, coupling Gaussian observations by fixed noises and using bounded convergence, or summing the binary probabilities. For a fixed interval the omitted collar costs at most the sum of the omitted incident $h_e^2$ by Lemma~\ref{lem:edge}, uniformly vanishing on compact $\beta$ intervals. Thus finite-interval wired quantities are continuous. The infima $z$ and $\qw(r)$ are upper semicontinuous and nondecreasing, hence right continuous. The free supremum $\qf(r)$ is lower semicontinuous. Equality gives continuity at each fixed distance.
+\end{proof}
